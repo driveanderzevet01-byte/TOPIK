@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Korean Vocabulary Practice · Sets 61–70</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans KR', 'system-ui', '-apple-system', 'sans-serif'],
+            kr: ['Noto Sans KR', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-canvas: #f8fafc;
+      --bg-surface: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --border-subtle: #e2e8f0;
+      --accent-primary: #4f46e5;
+      --accent-hover: #4338ca;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #ef4444;
+      --error-text: #991b1b;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    .kr-text {
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+    }
+
+    .option-card {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .option-card:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px -2px rgba(79, 70, 229, 0.12);
+    }
+
+    .blank-filled {
+      display: inline-block;
+      padding: 0.05rem 0.45rem;
+      border-radius: 0.375rem;
+      font-weight: 700;
+      transition: all 0.18s ease;
+    }
+
+    /* Custom subtle scrollbar for set pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
+  <!-- Toast / Non-blocking Status Banner -->
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-4 right-4 z-50 hidden max-w-sm rounded-xl border border-slate-200 bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl transition-all"
+  >
+    <span id="toastMessage"></span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FRONT PAGE (#frontPage)                                               -->
+  <!-- ===================================================================== -->
+  <main id="frontPage" class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <!-- Top Hero / Overview Header -->
+    <header class="mb-8 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-8">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-2xl">
+          <div class="mb-2 inline-flex items-center gap-2 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold tracking-wide text-indigo-700 ring-1 ring-inset ring-indigo-200">
+            <span>한국어 어휘 연습 · SETS 61–70</span>
+          </div>
+          <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
+            Korean Vocabulary Practice
+          </h1>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+            Master 550 multiple-choice fill-in-the-blank vocabulary items across 10 curated sets.
+            Every session shuffles choices automatically, previews answers directly in context, and saves your progress locally.
+          </p>
+        </div>
+
+        <!-- Quick Jump & Reset All Controls -->
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end lg:flex-col lg:items-stretch">
+          <div class="flex-1">
+            <label for="setDropdown" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Jump to Practice Set
+            </label>
+            <select
+              id="setDropdown"
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-800 shadow-xs transition focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            >
+              <!-- Populated dynamically via JS -->
+            </select>
+          </div>
+          <button
+            id="resetAllBtn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-semibold text-rose-700 transition hover:bg-rose-100 active:scale-[0.99]"
+          >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Reset All 550 Questions
+          </button>
+        </div>
+      </div>
+
+      <!-- Overall Progress & Accuracy Summary Cards -->
+      <div class="mt-7 grid grid-cols-1 gap-4 border-t border-slate-100 pt-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Questions</div>
+          <div id="overallTotalCount" class="mt-1 text-2xl font-extrabold text-slate-900">550</div>
+          <div class="mt-1 text-xs text-slate-500">Across 10 sets (Sets 61–70)</div>
+        </div>
+
+        <div class="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Questions Answered</div>
+          <div class="mt-1 flex items-baseline gap-2">
+            <span id="overallAnsweredCount" class="text-2xl font-extrabold text-indigo-600">0</span>
+            <span id="overallCompletionPct" class="text-xs font-semibold text-slate-500">(0%)</span>
+          </div>
+          <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-200">
+            <div id="overallProgressBar" class="h-full rounded-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Correct Answers</div>
+          <div id="overallCorrectCount" class="mt-1 text-2xl font-extrabold text-emerald-600">0</div>
+          <div class="mt-1 text-xs text-slate-500">Shuffled options graded accurately</div>
+        </div>
+
+        <div class="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Overall Accuracy</div>
+          <div id="overallAccuracyPct" class="mt-1 text-2xl font-extrabold text-slate-900">0%</div>
+          <div id="overallAccuracySub" class="mt-1 text-xs text-slate-500">Answer questions to calculate</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Set Grid Section -->
+    <section aria-labelledby="setGridHeading">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 id="setGridHeading" class="text-lg font-bold text-slate-900 sm:text-xl">Practice Sets</h2>
+          <p class="text-xs text-slate-500 sm:text-sm">Select any set card below to start or continue practicing.</p>
+        </div>
+        <div id="completedSetsBadge" class="rounded-full bg-slate-200/80 px-3 py-1 text-xs font-semibold text-slate-700">
+          0 / 10 Sets Completed
+        </div>
+      </div>
+
+      <div id="setGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- EXERCISE VIEW (#exercisePage)                                         -->
+  <!-- ===================================================================== -->
+  <div id="exercisePage" class="hidden min-h-screen pb-16">
+    <!-- Sticky Top Control Bar -->
+    <div class="sticky top-0 z-30 border-b border-slate-200/90 bg-white/95 backdrop-blur-md shadow-xs">
+      <div class="mx-auto max-w-5xl px-4 py-3 sm:px-6">
+        <!-- Row 1: Back, Title, Primary Actions -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2.5">
+            <button
+              id="backToFrontBtn"
+              type="button"
+              class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-2xs transition hover:bg-slate-50 active:scale-[0.99] sm:text-sm"
+            >
+              <span>← Front Page</span>
+            </button>
+            <div class="hidden sm:block">
+              <div id="stickySetLabel" class="text-sm font-bold text-slate-900">Set 61</div>
+              <div id="stickySourceLabel" class="text-[11px] font-medium text-slate-500">KOREAN VOCAB PRACTICE 4</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Study Mode Toggle -->
+            <button
+              id="studyModeToggle"
+              type="button"
+              aria-pressed="false"
+              class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50/80 px-3 py-2 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100 sm:text-sm"
+            >
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+              <span>Study Mode: <strong id="studyModeStateText">OFF</strong></span>
+            </button>
+
+            <!-- Reset & Reshuffle Set -->
+            <button
+              id="resetSetBtn"
+              type="button"
+              class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 sm:text-sm"
+            >
+              <svg class="h-4 w-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>Reset &amp; Reshuffle</span>
+            </button>
+
+            <!-- Next Set Button -->
+            <button
+              id="nextSetBtn"
+              type="button"
+              class="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-indigo-700 active:scale-[0.99] sm:text-sm"
+            >
+              <span id="nextSetBtnText">Next Set →</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Row 2: Set Switcher Pills -->
+        <div id="setSwitcherPills" class="no-scrollbar mt-3 flex items-center gap-1.5 overflow-x-auto pb-0.5" role="navigation" aria-label="Switch between Sets 61 and 70">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Row 3: Live Score / Answered Counts & Progress Bar -->
+        <div class="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-700 sm:text-sm">
+            <span class="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1">
+              Answered: <strong id="setAnsweredStat" class="text-indigo-700">0 / 0</strong>
+            </span>
+            <span class="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 text-emerald-800">
+              Score: <strong id="setScoreStat">0</strong>
+            </span>
+            <span class="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1">
+              Accuracy: <strong id="setAccuracyStat">0%</strong>
+            </span>
+          </div>
+          <div id="setProgressPctLabel" class="text-xs font-bold text-indigo-600">0% Complete</div>
+        </div>
+
+        <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-200/90">
+          <div id="setProgressBar" class="h-full rounded-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Exercise Container -->
+    <div class="mx-auto max-w-4xl px-4 pt-6 sm:px-6">
+      <!-- Set Header Banner -->
+      <div class="mb-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="exerciseSetBadge" class="inline-flex items-center rounded-full bg-indigo-100 px-3 py-1 text-xs font-bold text-indigo-800">
+            SET 61 · #practice-61
+          </span>
+          <span id="exerciseQuestionTotalBadge" class="text-xs font-semibold text-slate-500">
+            80 Questions
+          </span>
+        </div>
+        <h2 id="exerciseSetTitle" class="mt-2.5 text-xl font-extrabold text-slate-900 sm:text-2xl">
+          KOREAN VOCAB PRACTICE 4
+        </h2>
+        <p id="exerciseSetScope" class="mt-1 text-sm text-slate-600">
+          Section 1 (1–40) + Part 2 (1–40)
+        </p>
+
+        <!-- Study Mode Helper Callout -->
+        <div id="studyModeBanner" class="mt-4 hidden rounded-xl border border-indigo-200 bg-indigo-50/90 p-3.5 text-xs leading-relaxed text-indigo-900 sm:text-sm">
+          <strong class="font-bold">Study Mode Active:</strong> Correct answers are highlighted directly below each prompt, and selecting or hovering options previews them right inside the sentence blank.
+        </div>
+      </div>
+
+      <!-- Questions List -->
+      <div id="questionsContainer" class="space-y-4">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Bottom Set Navigation Footer -->
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
+        <button
+          id="bottomPrevSetBtn"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45"
+        >
+          ← Previous Set
+        </button>
+
+        <button
+          id="bottomFrontPageBtn"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-100 px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:bg-slate-200"
+        >
+          Back to Overview
+        </button>
+
+        <button
+          id="bottomNextSetBtn"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-indigo-700"
+        >
+          Next Set →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT DATA & APPLICATION LOGIC                                   -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * Korean Vocabulary Practice · Sets 61–70
+     * Persistence key: 'korean_vocab_sets_61_70_v1'
+     */
+    const STORAGE_KEY = 'korean_vocab_sets_61_70_v1';
+
+    /**
+     * Helper to build a question object cleanly.
+     * `answerIndex` is 0-based index into `options` (corresponding to a, b, c, d...).
+     */
+    function q(id, part, num, ko, en, options, answerIndex, note = '') {
+      return { id, part, num, ko, en, options, answerIndex, note };
+    }
+
+    /**
+     * Complete Dataset for Sets 61–70 (550 questions total)
+     * Exact fidelity to all 10 provided Korean Vocabulary Practice documents.
+     */
+    const PRACTICE_SETS = [
+      // ===================================================================
+      // SET 61 (#practice-61): KOREAN VOCAB PRACTICE 4
+      // Section 1 (1–40) + Part 2 (1–40) = 80 questions
+      // ===================================================================
+      {
+        id: 'practice-61',
+        setNumber: 61,
+        title: 'KOREAN VOCAB PRACTICE 4',
+        scope: 'Section 1 (1–40) + Part 2 (1–40)',
+        questions: [
+          // Section 1 (1–40) -> Answer Key: B,C,B,B,B,B,C,C,B,C, C,B,B,B,B,B,B,B,B,B, B,B,B,A,C,B,B,B,B,B, B,B,C,B,B,B,C,B,B,B
+          q('61-s1-01', 'Section 1', 1, '오렌지___ 한 잔 주세요.', 'Please give me a glass of orange juice.', ['우유', '주스', '커피', '차'], 1),
+          q('61-s1-02', 'Section 1', 2, '___를 보고 길을 찾았습니다.', 'I found the way by looking at a map.', ['사진', '책', '지도', '신문'], 2),
+          q('61-s1-03', 'Section 1', 3, '사과 ___ 주세요.', 'Please give me one apple.', ['둘', '하나', '셋', '넷'], 1),
+          q('61-s1-04', 'Section 1', 4, '저는 한국어를 ___고 있습니다.', 'I am learning Korean.', ['읽', '배우', '듣', '쓰'], 1),
+          q('61-s1-05', 'Section 1', 5, '같이 공부___.', "Let's study together.", ['합니다', '해요', '하세요', '했어요'], 1),
+          q('61-s1-06', 'Section 1', 6, '오늘은 한국 문화를 ___.', "Let's learn about Korean culture today.", ['읽어요', '배워요', '들어요', '써요'], 1),
+          q('61-s1-07', 'Section 1', 7, '이 ___는 어떻게 읽습니까?', 'How do you read this letter/character?', ['단어', '문장', '글자', '책'], 2),
+          q('61-s1-08', 'Section 1', 8, '외국인들이 ___을 배우고 있습니다.', 'Foreigners are learning Hangul.', ['영어', '일본어', '한글', '중국어'], 2),
+          q('61-s1-09', 'Section 1', 9, '강아지가 ___를 흔듭니다.', 'The puppy is wagging its tail.', ['귀', '꼬리', '다리', '머리'], 1),
+          q('61-s1-10', 'Section 1', 10, '나무를 자르려고 ___를 사용했습니다.', 'I used an axe to cut the tree.', ['칼', '망치', '도끼', '삽'], 2),
+          q('61-s1-11', 'Section 1', 11, '오렌지주스 한 ___ 주세요.', 'Please give me a glass of orange juice.', ['병', '컵', '잔', '그릇'], 2),
+          q('61-s1-12', 'Section 1', 12, '지도를 보고 길을 ___.', 'I found the way by looking at a map.', ['읽었습니다', '찾았습니다', '만들었습니다', '배웠습니다'], 1),
+          q('61-s1-13', 'Section 1', 13, '___ 하나 주세요.', 'Please give me one apple.', ['배', '사과', '포도', '바나나'], 1),
+          q('61-s1-14', 'Section 1', 14, '저는 ___를 배우고 있습니다.', 'I am learning Korean.', ['영어', '한국어', '수학', '음악'], 1),
+          q('61-s1-15', 'Section 1', 15, '같이 ___해요.', "Let's study together.", ['운동', '공부', '일', '식사'], 1),
+          q('61-s1-16', 'Section 1', 16, '오늘은 ___ 문화를 배워요.', "Let's learn about Korean culture today.", ['일본', '한국', '중국', '미국'], 1),
+          q('61-s1-17', 'Section 1', 17, '이 글자는 어떻게 ___?', 'How do you read this letter/character?', ['씁니까', '읽습니까', '말합니까', '배웁니까'], 1),
+          q('61-s1-18', 'Section 1', 18, '외국인들이 한글을 ___고 있습니다.', 'Foreigners are learning Hangul.', ['읽', '배우', '듣', '쓰'], 1),
+          q('61-s1-19', 'Section 1', 19, '강아지가 꼬리를 ___.', 'The puppy is wagging its tail.', ['잡습니다', '흔듭니다', '만집니다', '씻습니다'], 1),
+          q('61-s1-20', 'Section 1', 20, '나무를 자르려고 도끼를 ___.', 'I used an axe to cut the tree.', ['샀습니다', '사용했습니다', '만들었습니다', '찾았습니다'], 1),
+          q('61-s1-21', 'Section 1', 21, '___ 한 잔 주세요.', 'Please give me a glass of orange juice.', ['물', '오렌지주스', '우유', '커피'], 1),
+          q('61-s1-22', 'Section 1', 22, '___를 보고 길을 찾았습니다.', 'I found the way by looking at a map.', ['신문', '지도', '사진', '책'], 1),
+          q('61-s1-23', 'Section 1', 23, '사과 하나 ___.', 'Please give me one apple.', ['먹었습니다', '주세요', '샀습니다', '있습니다'], 1),
+          q('61-s1-24', 'Section 1', 24, '저는 한국어를 배우고 ___.', 'I am learning Korean.', ['있습니다', '갑니다', '옵니다', '만납니다'], 0),
+          q('61-s1-25', 'Section 1', 25, '같이 공부해요.', "Let's study together.", ['같이', '공부', '해요', '오늘'], 2),
+          q('61-s1-26', 'Section 1', 26, '오늘은 한국 문화를 ___.', "Let's learn about Korean culture today.", ['공부해요', '배워요', '들어요', '읽어요'], 1),
+          q('61-s1-27', 'Section 1', 27, '이 글자는 ___ 읽습니까?', 'How do you read this letter/character?', ['왜', '어떻게', '언제', '어디서'], 1),
+          q('61-s1-28', 'Section 1', 28, '___들이 한글을 배우고 있습니다.', 'Foreigners are learning Hangul.', ['학생', '외국인', '선생님', '아이'], 1),
+          q('61-s1-29', 'Section 1', 29, '___가 꼬리를 흔듭니다.', 'The puppy is wagging its tail.', ['고양이', '강아지', '새', '토끼'], 1),
+          q('61-s1-30', 'Section 1', 30, '___를 자르려고 도끼를 사용했습니다.', 'I used an axe to cut the tree.', ['종이', '나무', '고기', '풀'], 1),
+          q('61-s1-31', 'Section 1', 31, '오렌지주스 한 잔 ___.', 'Please give me a glass of orange juice.', ['있습니다', '주세요', '마십니다', '만듭니다'], 1),
+          q('61-s1-32', 'Section 1', 32, '지도를 보고 ___을 찾았습니다.', 'I found the way by looking at a map.', ['사람', '길', '집', '가방'], 1),
+          q('61-s1-33', 'Section 1', 33, '사과 ___ 주세요.', 'Please give me one apple.', ['셋', '둘', '하나', '넷'], 2),
+          q('61-s1-34', 'Section 1', 34, '저는 한국어를 배우고 ___.', 'I am learning Korean.', ['갑니다', '있습니다', '옵니다', '읽습니다'], 1),
+          q('61-s1-35', 'Section 1', 35, '___ 공부해요.', "Let's study together.", ['혼자', '같이', '빨리', '천천히'], 1),
+          q('61-s1-36', 'Section 1', 36, '오늘은 한국 ___를 배워요.', "Let's learn about Korean culture today.", ['사람', '문화', '음식', '역사'], 1),
+          q('61-s1-37', 'Section 1', 37, '이 글자는 ___ 읽습니까?', 'How do you read this letter/character?', ['어디서', '언제', '어떻게', '누구와'], 2),
+          q('61-s1-38', 'Section 1', 38, '외국인들이 한글을 배우고 ___.', 'Foreigners are learning Hangul.', ['갑니다', '있습니다', '읽습니다', '만납니다'], 1),
+          q('61-s1-39', 'Section 1', 39, '강아지가 ___를 흔듭니다.', 'The puppy is wagging its tail.', ['다리', '꼬리', '귀', '머리'], 1),
+          q('61-s1-40', 'Section 1', 40, '나무를 자르려고 ___를 사용했습니다.', 'I used an axe to cut the tree.', ['망치', '도끼', '칼', '삽'], 1),
+
+          // Part 2 (1–40) -> Answer Key: C,C,B,C,B,C,B,C,B,C, B,B,B,C,B,B,B,C,C,B, B,B,A,B,B,B,B,B,B,B, A,B,B,C,B,B,B,B,B,B
+          q('61-p2-01', 'Part 2', 1, '동생이 예쁜 ___를 샀습니다.', 'My younger sibling bought a pretty hairband.', ['모자', '허리띠', '머리띠', '신발'], 2),
+          q('61-p2-02', 'Part 2', 2, '바지가 커서 ___를 했습니다.', 'I wore a belt because the pants were big.', ['모자', '안경', '허리띠', '목도리'], 2),
+          q('61-p2-03', 'Part 2', 3, '아이가 엄마에게 ___를 했습니다.', 'The child gave a kiss to the mother.', ['인사', '뽀뽀', '선물', '편지'], 1),
+          q('61-p2-04', 'Part 2', 4, '___는 회사에 가셨습니다.', 'Dad went to work.', ['엄마', '형', '아빠', '오빠'], 2),
+          q('61-p2-05', 'Part 2', 5, '제 ___는 대학생입니다.', 'My older brother is a university student.', ['형', '오빠', '동생', '아저씨'], 1),
+          q('61-p2-06', 'Part 2', 6, '___이 저를 도와주었습니다.', 'My older brother helped me.', ['친구', '아빠', '형', '선생님'], 2),
+          q('61-p2-07', 'Part 2', 7, '___, 이 길이 맞습니까?', 'Sir, is this the right way?', ['학생', '아저씨', '형', '오빠'], 1),
+          q('61-p2-08', 'Part 2', 8, '저는 아침에 ___를 마십니다.', 'I drink coffee in the morning.', ['우유', '차', '커피', '주스'], 2),
+          q('61-p2-09', 'Part 2', 9, '겨울에 친구들과 ___를 탔습니다.', 'I went skiing with friends in winter.', ['자전거', '스키', '버스', '배'], 1),
+          q('61-p2-10', 'Part 2', 10, '___가 풀을 먹고 있습니다.', 'The rabbit is eating grass.', ['개', '고양이', '토끼', '말'], 2),
+          q('61-p2-11', 'Part 2', 11, '동생이 ___ 머리띠를 샀습니다.', 'My younger sibling bought a pretty hairband.', ['큰', '예쁜', '오래된', '작은'], 1),
+          q('61-p2-12', 'Part 2', 12, '___가 커서 허리띠를 했습니다.', 'I wore a belt because the pants were big.', ['신발', '바지', '셔츠', '모자'], 1),
+          q('61-p2-13', 'Part 2', 13, '아이가 ___에게 뽀뽀를 했습니다.', 'The child gave a kiss to the mother.', ['아빠', '엄마', '형', '친구'], 1),
+          q('61-p2-14', 'Part 2', 14, '아빠는 ___에 가셨습니다.', 'Dad went to work.', ['학교', '병원', '회사', '공원'], 2),
+          q('61-p2-15', 'Part 2', 15, '제 오빠는 ___입니다.', 'My older brother is a university student.', ['선생님', '대학생', '회사원', '학생'], 1),
+          q('61-p2-16', 'Part 2', 16, '형이 저를 ___.', 'My older brother helped me.', ['만났습니다', '도와주었습니다', '불렀습니다', '기다렸습니다'], 1),
+          q('61-p2-17', 'Part 2', 17, '아저씨, 이 ___이 맞습니까?', 'Sir, is this the right way?', ['버스', '길', '집', '건물'], 1),
+          q('61-p2-18', 'Part 2', 18, '저는 ___에 커피를 마십니다.', 'I drink coffee in the morning.', ['저녁', '밤', '아침', '점심'], 2),
+          q('61-p2-19', 'Part 2', 19, '___에 친구들과 스키를 탔습니다.', 'I went skiing with friends in winter.', ['여름', '봄', '겨울', '가을'], 2),
+          q('61-p2-20', 'Part 2', 20, '토끼가 ___을 먹고 있습니다.', 'The rabbit is eating grass.', ['고기', '풀', '밥', '사과'], 1),
+          q('61-p2-21', 'Part 2', 21, '동생이 예쁜 머리띠를 ___.', 'My younger sibling bought a pretty hairband.', ['받았습니다', '샀습니다', '만들었습니다', '잃었습니다'], 1),
+          q('61-p2-22', 'Part 2', 22, '바지가 커서 허리띠를 ___.', 'I wore a belt because the pants were big.', ['샀습니다', '했습니다', '벗었습니다', '찾았습니다'], 1),
+          q('61-p2-23', 'Part 2', 23, '아이가 엄마에게 뽀뽀를 ___.', 'The child gave a kiss to the mother.', ['했습니다', '보냈습니다', '배웠습니다', '읽었습니다'], 0),
+          q('61-p2-24', 'Part 2', 24, '아빠는 회사에 ___.', 'Dad went to work.', ['오셨습니다', '가셨습니다', '계셨습니다', '만났습니다'], 1),
+          q('61-p2-25', 'Part 2', 25, '제 ___는 대학생입니다.', 'My older brother is a university student.', ['아빠', '오빠', '친구', '선생님'], 1),
+          q('61-p2-26', 'Part 2', 26, '형이 ___를 도와주었습니다.', 'My older brother helped me.', ['형을', '저를', '친구를', '동생을'], 1),
+          q('61-p2-27', 'Part 2', 27, '아저씨, 이 길이 ___.', 'Sir, is this the right way?', ['쉽습니까', '맞습니까', '멉니까', '넓습니까'], 1),
+          q('61-p2-28', 'Part 2', 28, '저는 아침에 커피를 ___.', 'I drink coffee in the morning.', ['먹습니다', '마십니다', '만듭니다', '줍니다'], 1),
+          q('61-p2-29', 'Part 2', 29, '겨울에 친구들과 스키를 ___.', 'I went skiing with friends in winter.', ['했습니다', '탔습니다', '배웠습니다', '샀습니다'], 1),
+          q('61-p2-30', 'Part 2', 30, '토끼가 풀을 ___.', 'The rabbit is eating grass.', ['마시고 있습니다', '먹고 있습니다', '찾고 있습니다', '심고 있습니다'], 1),
+          q('61-p2-31', 'Part 2', 31, '___이 예쁜 머리띠를 샀습니다.', 'My younger sibling bought a pretty hairband.', ['동생', '친구', '언니', '엄마'], 0),
+          q('61-p2-32', 'Part 2', 32, '바지가 ___ 허리띠를 했습니다.', 'I wore a belt because the pants were big.', ['작아서', '커서', '예뻐서', '비싸서'], 1),
+          q('61-p2-33', 'Part 2', 33, '아이가 ___에게 뽀뽀를 했습니다.', 'The child gave a kiss to the mother.', ['선생님', '엄마', '친구', '언니'], 1),
+          q('61-p2-34', 'Part 2', 34, '___는 회사에 가셨습니다.', 'Dad went to work.', ['오빠', '형', '아빠', '아저씨'], 2),
+          q('61-p2-35', 'Part 2', 35, '제 오빠는 ___생입니다.', 'My older brother is a university student.', ['고등학', '대학', '중학', '초등학'], 1),
+          q('61-p2-36', 'Part 2', 36, '형이 저를 ___.', 'My older brother helped me.', ['기다렸습니다', '도와주었습니다', '불렀습니다', '만났습니다'], 1),
+          q('61-p2-37', 'Part 2', 37, '___, 이 길이 맞습니까?', 'Sir, is this the right way?', ['선생님', '아저씨', '학생', '친구'], 1),
+          q('61-p2-38', 'Part 2', 38, '저는 아침에 ___를 마십니다.', 'I drink coffee in the morning.', ['우유', '커피', '차', '물'], 1),
+          q('61-p2-39', 'Part 2', 39, '겨울에 친구들과 ___를 탔습니다.', 'I went skiing with friends in winter.', ['자전거', '스키', '배', '말'], 1),
+          q('61-p2-40', 'Part 2', 40, '___가 풀을 먹고 있습니다.', 'The rabbit is eating grass.', ['개', '토끼', '고양이', '새'], 1),
+        ],
+      },
+
+      // ===================================================================
+      // SET 62 (#practice-62): KOREAN VOCAB PRACTICE 1
+      // Section 1 (1–40) + Part 2 (1–40) = 80 questions
+      // ===================================================================
+      {
+        id: 'practice-62',
+        setNumber: 62,
+        title: 'KOREAN VOCAB PRACTICE 1',
+        scope: 'Section 1 (1–40) + Part 2 (1–40)',
+        questions: [
+          // Section 1 (1–40) -> Answer Key: B,C,A,D,C,B,B,A,B,C, A,B,B,B,C,C,B,A,C,B, B,A,B,B,B,B,C,B,B,A, A,B,B,B,B,B,C,B,C,B
+          q('62-s1-01', 'Section 1', 1, '___ 문제를 읽으십시오.', 'Please read the following question.', ['질문', '다음', '글', '아이'], 1),
+          q('62-s1-02', 'Section 1', 2, '아이___ 운동장에서 놀고 있습니다.', 'The children are playing on the playground.', ['가', '를', '들이', '는'], 2),
+          q('62-s1-03', 'Section 1', 3, '저는 한국 신문을 ___.', 'I read Korean newspapers.', ['읽습니다', '좋아합니다', '앉습니다', '답합니다'], 0),
+          q('62-s1-04', 'Section 1', 4, '질문에 답___.', 'Please answer the question.', ['읽습니다', '합니다', '앉습니다', '하십시오'], 3),
+          q('62-s1-05', 'Section 1', 5, '다음 ___을 읽으십시오.', 'Please read the following passage.', ['질문', '아이', '글', '오이'], 2),
+          q('62-s1-06', 'Section 1', 6, '학생들이 자리에 ___.', 'The students sat down in their seats.', ['읽었습니다', '앉았습니다', '뛰었습니다', '좋아했습니다'], 1),
+          q('62-s1-07', 'Section 1', 7, '여기 ___.', 'Please sit here.', ['읽으십시오', '앉으십시오', '답하십시오', '뛰십시오'], 1),
+          q('62-s1-08', 'Section 1', 8, '그 ___는 아주 귀엽습니다.', 'That child is very cute.', ['아이', '학생', '오이', '공원'], 0),
+          q('62-s1-09', 'Section 1', 9, '___이 공원에서 뛰어놉니다.', 'The children are running around in the park.', ['학생', '아이들', '오이', '신문'], 1),
+          q('62-s1-10', 'Section 1', 10, '저는 ___를 좋아합니다.', 'I like cucumbers.', ['글', '질문', '오이', '자리'], 2),
+          q('62-s1-11', 'Section 1', 11, '다음 ___를 읽으십시오.', 'Please read the following question.', ['문제', '아이', '운동장', '학생'], 0),
+          q('62-s1-12', 'Section 1', 12, '___ 운동장에서 놀고 있습니다.', 'The children are playing on the playground.', ['학생들이', '아이들이', '오이가', '신문이'], 1),
+          q('62-s1-13', 'Section 1', 13, '저는 ___ 신문을 읽습니다.', 'I read Korean newspapers.', ['공원', '한국', '질문', '다음'], 1),
+          q('62-s1-14', 'Section 1', 14, '___에 답하십시오.', 'Please answer the question.', ['글', '질문', '자리', '오이'], 1),
+          q('62-s1-15', 'Section 1', 15, '다음 글을 ___.', 'Please read the following passage.', ['읽습니다', '좋아합니다', '읽으십시오', '답합니다'], 2),
+          q('62-s1-16', 'Section 1', 16, '___들이 자리에 앉았습니다.', 'The students sat down in their seats.', ['아이', '학생', '학생들', '신문'], 2),
+          q('62-s1-17', 'Section 1', 17, '___ 앉으십시오.', 'Please sit here.', ['다음', '여기', '공원', '운동장'], 1),
+          q('62-s1-18', 'Section 1', 18, '그 아이는 아주 ___.', 'That child is very cute.', ['귀엽습니다', '큽니다', '좋습니다', '작습니다'], 0),
+          q('62-s1-19', 'Section 1', 19, '아이들이 ___에서 뛰어놉니다.', 'The children are running around in the park.', ['자리', '운동장', '공원', '학교'], 2),
+          q('62-s1-20', 'Section 1', 20, '저는 오이를 ___.', 'I like cucumbers.', ['읽습니다', '좋아합니다', '답합니다', '앉습니다'], 1),
+          q('62-s1-21', 'Section 1', 21, '다음 문제를 ___.', 'Please read the following question.', ['답하십시오', '읽으십시오', '앉으십시오', '좋아하십시오'], 1),
+          q('62-s1-22', 'Section 1', 22, '아이들이 ___에서 놀고 있습니다.', 'The children are playing on the playground.', ['운동장', '글', '질문', '자리'], 0),
+          q('62-s1-23', 'Section 1', 23, '저는 한국 ___을 읽습니다.', 'I read Korean newspapers.', ['문제', '신문', '아이', '운동장'], 1),
+          q('62-s1-24', 'Section 1', 24, '질문에 ___.', 'Please answer the question.', ['읽으십시오', '답하십시오', '앉으십시오', '좋아하십시오'], 1),
+          q('62-s1-25', 'Section 1', 25, '___ 글을 읽으십시오.', 'Please read the following passage.', ['한국', '다음', '학생', '공원'], 1),
+          q('62-s1-26', 'Section 1', 26, '학생들이 ___에 앉았습니다.', 'The students sat down in their seats.', ['운동장', '자리', '공원', '질문'], 1),
+          q('62-s1-27', 'Section 1', 27, '여기 ___십시오.', 'Please sit here.', ['읽으', '답하', '앉으', '좋아하'], 2),
+          q('62-s1-28', 'Section 1', 28, '그 아이는 아주 ___.', 'That child is very cute.', ['뛰어놉니다', '귀엽습니다', '읽습니다', '놀고 있습니다'], 1),
+          q('62-s1-29', 'Section 1', 29, '아이들이 공원에서 ___.', 'The children are running around in the park.', ['읽습니다', '뛰어놉니다', '답합니다', '앉습니다'], 1),
+          q('62-s1-30', 'Section 1', 30, '저는 ___ 좋아합니다.', 'I like cucumbers.', ['오이를', '문제를', '글을', '자리를'], 0),
+          q('62-s1-31', 'Section 1', 31, '___ 문제를 읽으십시오.', 'Please read the following question.', ['다음', '여기', '한국', '학생'], 0),
+          q('62-s1-32', 'Section 1', 32, '아이들이 운동장에서 ___.', 'The children are playing on the playground.', ['읽습니다', '놀고 있습니다', '앉았습니다', '답합니다'], 1),
+          q('62-s1-33', 'Section 1', 33, '저는 ___을 읽습니다.', 'I read Korean newspapers.', ['글', '신문', '오이', '질문'], 1),
+          q('62-s1-34', 'Section 1', 34, '질문에 ___하십시오.', 'Please answer the question.', ['읽', '답', '앉', '좋'], 1),
+          q('62-s1-35', 'Section 1', 35, '다음 글을 ___.', 'Please read the following passage.', ['답합니다', '읽으십시오', '좋아합니다', '앉습니다'], 1),
+          q('62-s1-36', 'Section 1', 36, '학생들이 ___ 앉았습니다.', 'The students sat down in their seats.', ['질문에', '자리에', '공원에', '운동장에'], 1),
+          q('62-s1-37', 'Section 1', 37, '___ 앉으십시오.', 'Please sit here.', ['다음', '한국', '여기', '질문'], 2),
+          q('62-s1-38', 'Section 1', 38, '그 ___는 아주 귀엽습니다.', 'That child is very cute.', ['학생', '아이', '공원', '운동장'], 1),
+          q('62-s1-39', 'Section 1', 39, '아이들이 ___에서 뛰어놉니다.', 'The children are running around in the park.', ['학교', '운동장', '공원', '집'], 2),
+          q('62-s1-40', 'Section 1', 40, '저는 오이를 ___.', 'I like cucumbers.', ['읽습니다', '좋아합니다', '답합니다', '앉습니다'], 1),
+
+          // Part 2 (1–40) -> Answer Key: B,C,C,C,C,B,B,B,C,B, C,B,B,B,C,C,C,B,B,C, B,C,B,B,C,A,B,C,C,C, B,B,B,B,B,A,B,B,B,B
+          q('62-p2-01', 'Part 2', 1, '공원에 ___가 많습니다.', 'There are many trees in the park.', ['꽃', '나무', '사람', '자동차'], 1),
+          q('62-p2-02', 'Part 2', 2, '실례지만 ___가 어떻게 되세요?', 'Excuse me, how old are you?', ['이름', '집', '나이', '직업'], 2),
+          q('62-p2-03', 'Part 2', 3, '저 사람은 ___입니까?', 'Who is that person?', ['어디', '언제', '누구', '무엇'], 2),
+          q('62-p2-04', 'Part 2', 4, '___가 아파서 많이 걷지 못했습니다.', "My leg hurt, so I couldn't walk much.", ['머리', '손', '다리', '발'], 2),
+          q('62-p2-05', 'Part 2', 5, '저는 아침마다 ___를 듣습니다.', 'I listen to the radio every morning.', ['음악', '텔레비전', '라디오', '노래'], 2),
+          q('62-p2-06', 'Part 2', 6, '___가 아파서 병원에 갔습니다.', 'I went to the hospital because I had a headache.', ['다리', '머리', '눈', '귀'], 1),
+          q('62-p2-07', 'Part 2', 7, '햇볕이 강해서 ___를 썼습니다.', 'I wore a hat because the sunlight was strong.', ['신발', '모자', '안경', '옷'], 1),
+          q('62-p2-08', 'Part 2', 8, '아침에 ___를 먹었습니다.', 'I ate a banana in the morning.', ['사과', '바나나', '빵', '포도'], 1),
+          q('62-p2-09', 'Part 2', 9, '저는 ___로 학교에 갑니다.', 'I go to school by bus.', ['기차', '자동차', '버스', '자전거'], 2),
+          q('62-p2-10', 'Part 2', 10, '동물원에서 ___를 봤습니다.', 'I saw a lion at the zoo.', ['토끼', '사자', '호랑이', '코끼리'], 1),
+          q('62-p2-11', 'Part 2', 11, '공원에 나무가 ___.', 'There are many trees in the park.', ['없습니다', '적습니다', '많습니다', '작습니다'], 2),
+          q('62-p2-12', 'Part 2', 12, '실례지만 나이가 어떻게 ___?', 'Excuse me, how old are you?', ['갑니까', '되세요', '사세요', '오세요'], 1),
+          q('62-p2-13', 'Part 2', 13, '저 ___은 누구입니까?', 'Who is that person?', ['학생', '사람', '선생님', '친구'], 1),
+          q('62-p2-14', 'Part 2', 14, '다리가 아파서 많이 ___ 못했습니다.', "My leg hurt, so I couldn't walk much.", ['뛰지', '걷지', '서지', '가지'], 1),
+          q('62-p2-15', 'Part 2', 15, '저는 아침마다 라디오를 ___.', 'I listen to the radio every morning.', ['봅니다', '읽습니다', '듣습니다', '씁니다'], 2),
+          q('62-p2-16', 'Part 2', 16, '머리가 아파서 ___에 갔습니다.', 'I went to the hospital because I had a headache.', ['학교', '집', '병원', '회사'], 2),
+          q('62-p2-17', 'Part 2', 17, '햇볕이 ___해서 모자를 썼습니다.', 'I wore a hat because the sunlight was strong.', ['약', '춥', '강', '밝'], 2),
+          q('62-p2-18', 'Part 2', 18, '아침에 바나나를 ___.', 'I ate a banana in the morning.', ['샀습니다', '먹었습니다', '주었습니다', '만들었습니다'], 1),
+          q('62-p2-19', 'Part 2', 19, '저는 버스로 학교에 ___.', 'I go to school by bus.', ['옵니다', '갑니다', '앉습니다', '먹습니다'], 1),
+          q('62-p2-20', 'Part 2', 20, '동물원에서 사자를 ___.', 'I saw a lion at the zoo.', ['들었습니다', '먹었습니다', '봤습니다', '만났습니다'], 2),
+          q('62-p2-21', 'Part 2', 21, '___에 나무가 많습니다.', 'There are many trees in the park.', ['학교', '공원', '시장', '집'], 1),
+          q('62-p2-22', 'Part 2', 22, '실례지만 ___ 어떻게 되세요?', 'Excuse me, how old are you?', ['이름이', '직업이', '나이가', '국적이'], 2),
+          q('62-p2-23', 'Part 2', 23, '저 사람은 누구___?', 'Who is that person?', ['있습니다', '입니까', '합니다', '갑니다'], 1),
+          q('62-p2-24', 'Part 2', 24, '다리가 아파서 많이 걷지 ___.', "My leg hurt, so I couldn't walk much.", ['않았습니다', '못했습니다', '않습니다', '않습니다만'], 1),
+          q('62-p2-25', 'Part 2', 25, '저는 ___마다 라디오를 듣습니다.', 'I listen to the radio every morning.', ['저녁', '밤', '아침', '점심'], 2),
+          q('62-p2-26', 'Part 2', 26, '머리가 아파서 병원에 ___.', 'I went to the hospital because I had a headache.', ['갔습니다', '옵니다', '있습니다', '만났습니다'], 0),
+          q('62-p2-27', 'Part 2', 27, '햇볕이 강해서 모자를 ___.', 'I wore a hat because the sunlight was strong.', ['샀습니다', '썼습니다', '벗었습니다', '주었습니다'], 1),
+          q('62-p2-28', 'Part 2', 28, '___에 바나나를 먹었습니다.', 'I ate a banana in the morning.', ['저녁', '점심', '아침', '밤'], 2),
+          q('62-p2-29', 'Part 2', 29, '저는 버스로 ___에 갑니다.', 'I go to school by bus.', ['병원', '회사', '학교', '공원'], 2),
+          q('62-p2-30', 'Part 2', 30, '___에서 사자를 봤습니다.', 'I saw a lion at the zoo.', ['학교', '공원', '동물원', '집'], 2),
+          q('62-p2-31', 'Part 2', 31, '공원에 ___가 많습니다.', 'There are many trees in the park.', ['꽃', '나무', '새', '의자'], 1),
+          q('62-p2-32', 'Part 2', 32, '실례지만 나이가 어떻게 ___?', 'Excuse me, how old are you?', ['갑니까', '되세요', '배우세요', '읽으세요'], 1),
+          q('62-p2-33', 'Part 2', 33, '저 사람은 ___입니까?', 'Who is that person?', ['무엇', '누구', '어디', '언제'], 1),
+          q('62-p2-34', 'Part 2', 34, '___가 아파서 많이 걷지 못했습니다.', "My leg hurt, so I couldn't walk much.", ['손', '다리', '귀', '눈'], 1),
+          q('62-p2-35', 'Part 2', 35, '저는 아침마다 ___를 듣습니다.', 'I listen to the radio every morning.', ['텔레비전', '라디오', '신문', '영화'], 1),
+          q('62-p2-36', 'Part 2', 36, '___가 아파서 병원에 갔습니다.', 'I went to the hospital because I had a headache.', ['머리', '다리', '손', '발'], 0),
+          q('62-p2-37', 'Part 2', 37, '햇볕이 강해서 ___를 썼습니다.', 'I wore a hat because the sunlight was strong.', ['안경', '모자', '신발', '양말'], 1),
+          q('62-p2-38', 'Part 2', 38, '아침에 ___를 먹었습니다.', 'I ate a banana in the morning.', ['포도', '바나나', '사과', '배'], 1),
+          q('62-p2-39', 'Part 2', 39, '저는 ___로 학교에 갑니다.', 'I go to school by bus.', ['자전거', '버스', '기차', '택시'], 1),
+          q('62-p2-40', 'Part 2', 40, '동물원에서 ___를 봤습니다.', 'I saw a lion at the zoo.', ['코끼리', '사자', '토끼', '원숭이'], 1),
+        ],
+      },
+
+      // ===================================================================
+      // SET 63 (#practice-63): KOREAN VOCAB PRACTICE 2
+      // Section 1 (1–40) + Part 2 (1–40) = 80 questions
+      // ===================================================================
+      {
+        id: 'practice-63',
+        setNumber: 63,
+        title: 'KOREAN VOCAB PRACTICE 2',
+        scope: 'Section 1 (1–40) + Part 2 (1–40)',
+        questions: [
+          // Section 1 (1–40) -> Answer Key: B,C,A,C,C,B,B,C,C,B, B,B,C,B,B,A,C,B,B,C, B,B,B,A,B,A,B,B,B,A, B,A,B,B,A,A,B,B,A,B
+          q('63-s1-01', 'Section 1', 1, '형제의 ___가 매우 좋습니다.', 'The bond between the siblings is very strong.', ['우정', '우애', '연습', '모음'], 1),
+          q('63-s1-02', 'Section 1', 2, '우리는 오랜 ___을 가지고 있습니다.', 'We have a long-lasting friendship.', ['우애', '모음', '우정', '설명'], 2),
+          q('63-s1-03', 'Section 1', 3, '한국어 말하기 ___을 매일 합니다.', 'I practice speaking Korean every day.', ['연습', '모음', '우애', '음악'], 0),
+          q('63-s1-04', 'Section 1', 4, '저는 책___ 읽습니다.', 'I read books.', ['이', '에', '을', '는'], 2),
+          q('63-s1-05', 'Section 1', 5, '친구를 만나___ 영화를 봤습니다.', 'I met a friend and watched a movie.', ['는', '를', '고', '에'], 2),
+          q('63-s1-06', 'Section 1', 6, '저는 사과를 샀습니다. ___ 우유도 샀습니다.', 'I bought apples, and I also bought milk.', ['그래서', '그리고', '하지만', '먼저'], 1),
+          q('63-s1-07', 'Section 1', 7, '저는 음악을 자주 ___.', 'I often listen to music.', ['읽습니다', '듣습니다', '봅니다', '만납니다'], 1),
+          q('63-s1-08', 'Section 1', 8, '설명을 ___ 질문에 답하세요.', 'Listen to the explanation and answer the question.', ['읽고', '만나고', '듣고', '사고'], 2),
+          q('63-s1-09', 'Section 1', 9, '한국어에는 여러 ___이 있습니다.', 'There are several vowels in Korean.', ['자음', '단어', '모음', '문장'], 2),
+          q('63-s1-10', 'Section 1', 10, '메뉴에서 음식을 ___.', 'Please choose a dish from the menu.', ['들으세요', '고르세요', '읽으세요', '만드세요'], 1),
+          q('63-s1-11', 'Section 1', 11, '___가 매우 좋습니다.', 'The bond between the siblings is very strong.', ['형제의', '우애', '오랜', '여러'], 1),
+          q('63-s1-12', 'Section 1', 12, '우리는 ___ 우정을 가지고 있습니다.', 'We have a long-lasting friendship.', ['새로운', '오랜', '짧은', '많은'], 1),
+          q('63-s1-13', 'Section 1', 13, '한국어 ___ 연습을 매일 합니다.', 'I practice speaking Korean every day.', ['음악', '듣기', '말하기', '읽기'], 2),
+          q('63-s1-14', 'Section 1', 14, '저는 ___을 읽습니다.', 'I read books.', ['영화를', '책을', '음악을', '설명을'], 1),
+          q('63-s1-15', 'Section 1', 15, '친구를 ___ 영화를 봤습니다.', 'I met a friend and watched a movie.', ['읽고', '만나고', '듣고', '사고'], 1),
+          q('63-s1-16', 'Section 1', 16, '저는 사과를 샀습니다. 그리고 ___도 샀습니다.', 'I bought apples, and I also bought milk.', ['우유', '책', '영화', '음악'], 0),
+          q('63-s1-17', 'Section 1', 17, '저는 ___을 자주 듣습니다.', 'I often listen to music.', ['책', '설명', '음악', '영화'], 2),
+          q('63-s1-18', 'Section 1', 18, '설명을 듣고 질문에 ___.', 'Listen to the explanation and answer the question.', ['읽으세요', '답하세요', '고르세요', '들으세요'], 1),
+          q('63-s1-19', 'Section 1', 19, '한국어에는 ___ 모음이 있습니다.', 'There are several vowels in Korean.', ['하나의', '여러', '많은 사람', '오랜'], 1),
+          q('63-s1-20', 'Section 1', 20, '___에서 음식을 고르세요.', 'Please choose a dish from the menu.', ['공원', '학교', '메뉴', '책'], 2),
+          q('63-s1-21', 'Section 1', 21, '___의 우애가 매우 좋습니다.', 'The bond between the siblings is very strong.', ['친구', '형제', '학생', '선생님'], 1),
+          q('63-s1-22', 'Section 1', 22, '우리는 오랜 우정을 ___ 있습니다.', 'We have a long-lasting friendship.', ['먹고', '가지고', '듣고', '읽고'], 1),
+          q('63-s1-23', 'Section 1', 23, '한국어 말하기 연습을 ___ 합니다.', 'I practice speaking Korean every day.', ['자주', '매일', '가끔', '지금'], 1),
+          q('63-s1-24', 'Section 1', 24, '저는 ___ 읽습니다.', 'I read books.', ['책을', '책은', '책이', '책에'], 0),
+          q('63-s1-25', 'Section 1', 25, '친구를 만나고 ___ 봤습니다.', 'I met a friend and watched a movie.', ['음악을', '영화를', '책을', '설명을'], 1),
+          q('63-s1-26', 'Section 1', 26, '저는 ___를 샀습니다. 그리고 우유도 샀습니다.', 'I bought apples, and I also bought milk.', ['사과', '책', '음악', '메뉴'], 0),
+          q('63-s1-27', 'Section 1', 27, '저는 음악을 ___ 듣습니다.', 'I often listen to music.', ['매일', '자주', '천천히', '모두'], 1),
+          q('63-s1-28', 'Section 1', 28, '___ 듣고 질문에 답하세요.', 'Listen to the explanation and answer the question.', ['메뉴를', '설명을', '음악을', '책을'], 1),
+          q('63-s1-29', 'Section 1', 29, '한국어에는 여러 모음이 ___.', 'There are several vowels in Korean.', ['읽습니다', '있습니다', '만납니다', '샀습니다'], 1),
+          q('63-s1-30', 'Section 1', 30, '메뉴에서 ___을 고르세요.', 'Please choose a dish from the menu.', ['음식을', '영화를', '사람을', '설명을'], 0),
+          q('63-s1-31', 'Section 1', 31, '형제의 우애가 매우 ___.', 'The bond between the siblings is very strong.', ['큽니다', '좋습니다', '어렵습니다', '짧습니다'], 1),
+          q('63-s1-32', 'Section 1', 32, '우리는 ___ 가지고 있습니다.', 'We have a long-lasting friendship.', ['우정을', '영화를', '설명을', '책을'], 0),
+          q('63-s1-33', 'Section 1', 33, '___ 연습을 매일 합니다.', 'I practice speaking Korean every day.', ['영어 듣기', '한국어 말하기', '영화 보기', '음악 듣기'], 1),
+          q('63-s1-34', 'Section 1', 34, '저는 책을 ___.', 'I read books.', ['듣습니다', '읽습니다', '고릅니다', '만납니다'], 1),
+          q('63-s1-35', 'Section 1', 35, '친구를 만나고 ___ 봤습니다.', 'I met a friend and watched a movie.', ['영화를', '음악을', '설명을', '책을'], 0),
+          q('63-s1-36', 'Section 1', 36, '저는 사과를 샀습니다. 그리고 ___ 샀습니다.', 'I bought apples, and I also bought milk.', ['우유도', '영화도', '책도', '음악도'], 0),
+          q('63-s1-37', 'Section 1', 37, '저는 음악을 자주 ___.', 'I often listen to music.', ['읽습니다', '듣습니다', '봅니다', '고릅니다'], 1),
+          q('63-s1-38', 'Section 1', 38, '설명을 듣고 ___에 답하세요.', 'Listen to the explanation and answer the question.', ['책', '질문', '메뉴', '음악'], 1),
+          q('63-s1-39', 'Section 1', 39, '한국어에는 여러 ___이 있습니다.', 'There are several vowels in Korean.', ['모음', '형제', '우정', '음식'], 0),
+          q('63-s1-40', 'Section 1', 40, '메뉴에서 ___ 고르세요.', 'Please choose a dish from the menu.', ['사람을', '음식을', '영화를', '설명을'], 1),
+
+          // Part 2 (1–40) -> Answer Key: B,B,C,C,C,B,B,C,C,B, C,B,B,B,B,C,B,B,B,B, B,B,B,B,B,C,C,B,B,B, B,C,B,B,B,B,B,B,C,A
+          q('63-p2-01', 'Part 2', 1, '___는 오늘 무엇을 하니?', 'What are you doing today?', ['저', '너', '우리', '친구'], 1),
+          q('63-p2-02', 'Part 2', 2, '___, 알겠습니다.', 'Yes, I understand.', ['아니요', '네', '왜', '글쎄요'], 1),
+          q('63-p2-03', 'Part 2', 3, '음식을 ___ 먹었습니다.', 'I ate all the food.', ['조금', '많이', '다', '아직'], 2),
+          q('63-p2-04', 'Part 2', 4, '물을 ___ 주세요.', 'Please give me more water.', ['많이', '모두', '더', '조금'], 2),
+          q('63-p2-05', 'Part 2', 5, '친구가 저에게 선물을 ___.', 'My friend gave me a gift.', ['받았습니다', '읽었습니다', '주었습니다', '샀습니다'], 2),
+          q('63-p2-06', 'Part 2', 6, '커피 한 잔 ___.', 'Please give me a cup of coffee.', ['마십니다', '주세요', '좋아합니다', '만듭니다'], 1),
+          q('63-p2-07', 'Part 2', 7, '김치를 조금 ___ ___.', 'Please give me a little more kimchi.', ['많이 먹어요', '더 주세요', '같이 주세요', '빨리 먹어요'], 1),
+          q('63-p2-08', 'Part 2', 8, '저___ 한국어를 공부합니다.', 'I also study Korean.', ['를', '는', '도', '에'], 2),
+          q('63-p2-09', 'Part 2', 9, '___해요?', 'What are you doing?', ['언제', '어디', '뭐', '누구'], 2),
+          q('63-p2-10', 'Part 2', 10, '지금 ___', 'What are you doing now?', ['뭐예요?', '뭐해요?', '어디예요?', '누구예요?'], 1),
+          q('63-p2-11', 'Part 2', 11, '너는 오늘 무엇을 ___?', 'What are you doing today?', ['먹니', '가니', '하니', '배우니'], 2),
+          q('63-p2-12', 'Part 2', 12, '네, ___.', 'Yes, I understand.', ['갑니다', '알겠습니다', '먹겠습니다', '읽겠습니다'], 1),
+          q('63-p2-13', 'Part 2', 13, '___을 다 먹었습니다.', 'I ate all the food.', ['물', '음식을', '밥을', '과일을'], 1),
+          q('63-p2-14', 'Part 2', 14, '___ 더 주세요.', 'Please give me more water.', ['커피를', '물을', '우유를', '차를'], 1),
+          q('63-p2-15', 'Part 2', 15, '친구가 ___ 선물을 주었습니다.', 'My friend gave me a gift.', ['나에게', '저에게', '선생님에게', '형에게'], 1),
+          q('63-p2-16', 'Part 2', 16, '___ 한 잔 주세요.', 'Please give me a cup of coffee.', ['물', '우유', '커피', '차'], 2),
+          q('63-p2-17', 'Part 2', 17, '___를 조금 더 주세요.', 'Please give me a little more kimchi.', ['밥', '김치', '물', '국'], 1),
+          q('63-p2-18', 'Part 2', 18, '저도 한국어를 ___.', 'I also study Korean.', ['먹습니다', '공부합니다', '읽습니다', '씁니다'], 1),
+          q('63-p2-19', 'Part 2', 19, '뭐해요?', 'What are you doing?', ['Where are you?', 'What are you doing?', 'Who are you?', 'What did you eat?'], 1),
+          q('63-p2-20', 'Part 2', 20, '지금 ___?', 'What are you doing now?', ['어디 가요', '뭐해요', '누구예요', '언제 와요'], 1),
+          q('63-p2-21', 'Part 2', 21, '___는 오늘 무엇을 하니?', 'What are you doing today?', ['친구', '너', '선생님', '동생'], 1),
+          q('63-p2-22', 'Part 2', 22, '네, ___.', 'Yes, I understand.', ['감사합니다', '알겠습니다', '죄송합니다', '안녕하세요'], 1),
+          q('63-p2-23', 'Part 2', 23, '음식을 다 ___.', 'I ate all the food.', ['마셨습니다', '먹었습니다', '샀습니다', '만들었습니다'], 1),
+          q('63-p2-24', 'Part 2', 24, '물을 더 ___.', 'Please give me more water.', ['먹어요', '주세요', '마셔요', '가져요'], 1),
+          q('63-p2-25', 'Part 2', 25, '친구가 저에게 ___을 주었습니다.', 'My friend gave me a gift.', ['책', '선물', '물', '음식'], 1),
+          q('63-p2-26', 'Part 2', 26, '커피 한 ___ 주세요.', 'Please give me a cup of coffee.', ['병', '컵', '잔', '그릇'], 2),
+          q('63-p2-27', 'Part 2', 27, '김치를 ___ 더 주세요.', 'Please give me a little more kimchi.', ['아주', '많이', '조금', '모두'], 2),
+          q('63-p2-28', 'Part 2', 28, '저도 ___ 공부합니다.', 'I also study Korean.', ['영어를', '한국어를', '수학을', '음악을'], 1),
+          q('63-p2-29', 'Part 2', 29, '___ 뭐해요?', 'What are you doing now?', ['어제', '지금', '내일', '아까'], 1),
+          q('63-p2-30', 'Part 2', 30, '뭐___?', 'What are you doing?', ['입니다', '해요', '갑니다', '옵니다'], 1),
+          q('63-p2-31', 'Part 2', 31, '너는 ___ 무엇을 하니?', 'What are you doing today?', ['어제', '오늘', '내일', '아까'], 1),
+          q('63-p2-32', 'Part 2', 32, '네, 알___.', 'Yes, I understand.', ['습니다', '셨습니다', '겠습니다', '았습니다'], 2),
+          q('63-p2-33', 'Part 2', 33, '___ 다 먹었습니다.', 'I ate all the food.', ['과일을', '음식을', '물을', '빵을'], 1),
+          q('63-p2-34', 'Part 2', 34, '___을 더 주세요.', 'Please give me more water.', ['차', '물', '커피', '우유'], 1),
+          q('63-p2-35', 'Part 2', 35, '친구가 저에게 선물을 ___.', 'My friend gave me a gift.', ['읽었습니다', '주었습니다', '배웠습니다', '만들었습니다'], 1),
+          q('63-p2-36', 'Part 2', 36, '커피 ___ 잔 주세요.', 'Please give me a cup of coffee.', ['두', '한', '세', '네'], 1),
+          q('63-p2-37', 'Part 2', 37, '김치를 조금 더 ___.', 'Please give me a little more kimchi.', ['먹어요', '주세요', '있습니다', '만드세요'], 1),
+          q('63-p2-38', 'Part 2', 38, '저도 ___를 공부합니다.', 'I also study Korean.', ['일본어', '한국어', '영어', '중국어'], 1),
+          q('63-p2-39', 'Part 2', 39, '지금 뭐___?', 'What are you doing now?', ['예요', '니까', '해요', '입니다'], 2),
+          q('63-p2-40', 'Part 2', 40, '뭐해요?', 'What are you doing?', ['What are you doing?', 'Where are you going?', 'What did you buy?', 'Who is that?'], 0),
+        ],
+      },
+
+      // ===================================================================
+      // SET 64 (#practice-64): KOREAN VOCAB PRACTICE 3
+      // Section 1 (1–40) + Part 2 (1–40) = 80 questions
+      // ===================================================================
+      {
+        id: 'practice-64',
+        setNumber: 64,
+        title: 'KOREAN VOCAB PRACTICE 3',
+        scope: 'Section 1 (1–40) + Part 2 (1–40)',
+        questions: [
+          // Section 1 (1–40) -> Answer Key: C,B,B,C,B,C,D,B,A,C, B,B,B,B,B,B,B,B,B,B, B,B,B,B,B,B,B,B,B,B, B,A,B,B,B,C,A,C,C,B
+          q('64-s1-01', 'Section 1', 1, '알맞은 답을 ___.', 'Please select the correct answer.', ['쓰십시오', '읽으십시오', '고르십시오', '답하십시오'], 2),
+          q('64-s1-02', 'Section 1', 2, '___ 단어를 쓰십시오.', 'Please write the appropriate word.', ['새로운', '알맞은', '긴', '어려운'], 1),
+          q('64-s1-03', 'Section 1', 3, '중요한 ___ 건강입니다.', 'What is important is health.', ['사람은', '것은', '단어는', '학교는'], 1),
+          q('64-s1-04', 'Section 1', 4, '___은 제 가방입니다.', 'This is my bag.', ['저것', '그것', '이것', '무엇'], 2),
+          q('64-s1-05', 'Section 1', 5, '___은 우리 학교 건물입니다.', 'That is our school building.', ['이것', '저것', '무엇', '가방'], 1),
+          q('64-s1-06', 'Section 1', 6, '___ 문제를 푸십시오.', 'Please solve question number 1.', ['2번', '3번', '1번', '4번'], 2),
+          q('64-s1-07', 'Section 1', 7, '___ 학생이 발표하겠습니다.', 'Student number 2 will give a presentation.', ['1번', '3번', '4번', '2번'], 3),
+          q('64-s1-08', 'Section 1', 8, '저는 일기를 ___.', 'I write a diary.', ['읽습니다', '씁니다', '고릅니다', '풉니다'], 1),
+          q('64-s1-09', 'Section 1', 9, '이름을 ___.', 'Please write your name.', ['쓰십시오', '읽으십시오', '고르십시오', '푸십시오'], 0),
+          q('64-s1-10', 'Section 1', 10, '저는 매일 이를 ___.', 'I brush my teeth every day.', ['씁니다', '고릅니다', '닦습니다', '읽습니다'], 2),
+          q('64-s1-11', 'Section 1', 11, '알맞은 ___을 고르십시오.', 'Please select the correct answer.', ['문제', '답', '이름', '가방'], 1),
+          q('64-s1-12', 'Section 1', 12, '알맞은 단어를 ___.', 'Please write the appropriate word.', ['읽으십시오', '쓰십시오', '고르십시오', '푸십시오'], 1),
+          q('64-s1-13', 'Section 1', 13, '중요한 것은 ___.', 'What is important is health.', ['이름입니다', '건강입니다', '학교입니다', '가방입니다'], 1),
+          q('64-s1-14', 'Section 1', 14, '이것은 제 ___.', 'This is my bag.', ['학교입니다', '가방입니다', '건강입니다', '이름입니다'], 1),
+          q('64-s1-15', 'Section 1', 15, '저것은 우리 ___ 건물입니다.', 'That is our school building.', ['회사', '학교', '병원', '집'], 1),
+          q('64-s1-16', 'Section 1', 16, '1번 ___를 푸십시오.', 'Please solve question number 1.', ['학생', '문제', '이름', '답'], 1),
+          q('64-s1-17', 'Section 1', 17, '2번 학생이 ___.', 'Student number 2 will give a presentation.', ['공부하겠습니다', '발표하겠습니다', '읽겠습니다', '쓰겠습니다'], 1),
+          q('64-s1-18', 'Section 1', 18, '저는 ___를 씁니다.', 'I write a diary.', ['이름', '일기', '답', '문제'], 1),
+          q('64-s1-19', 'Section 1', 19, '___을 쓰십시오.', 'Please write your name.', ['답', '이름', '단어', '문제'], 1),
+          q('64-s1-20', 'Section 1', 20, '저는 매일 ___ 닦습니다.', 'I brush my teeth every day.', ['머리를', '이를', '손을', '얼굴을'], 1),
+          q('64-s1-21', 'Section 1', 21, '알맞은 ___을 고르십시오.', 'Please select the correct answer.', ['이름', '답', '학교', '가방'], 1),
+          q('64-s1-22', 'Section 1', 22, '___ 단어를 쓰십시오.', 'Please write the appropriate word.', ['중요한', '알맞은', '새로운', '쉬운'], 1),
+          q('64-s1-23', 'Section 1', 23, '___ 것은 건강입니다.', 'What is important is health.', ['쉬운', '중요한', '새로운', '긴'], 1),
+          q('64-s1-24', 'Section 1', 24, '이것은 ___ 가방입니다.', 'This is my bag.', ['우리', '제', '그의', '학교'], 1),
+          q('64-s1-25', 'Section 1', 25, '저것은 우리 학교 ___.', 'That is our school building.', ['학생입니다', '건물입니다', '가방입니다', '이름입니다'], 1),
+          q('64-s1-26', 'Section 1', 26, '1번 문제를 ___.', 'Please solve question number 1.', ['읽으십시오', '푸십시오', '쓰십시오', '고르십시오'], 1),
+          q('64-s1-27', 'Section 1', 27, '___ 학생이 발표하겠습니다.', 'Student number 2 will give a presentation.', ['3번', '2번', '5번', '1번'], 1),
+          q('64-s1-28', 'Section 1', 28, '저는 ___ 씁니다.', 'I write a diary.', ['답을', '일기를', '이름을', '단어를'], 1),
+          q('64-s1-29', 'Section 1', 29, '이름을 ___.', 'Please write your name.', ['고르십시오', '쓰십시오', '읽으십시오', '푸십시오'], 1),
+          q('64-s1-30', 'Section 1', 30, '저는 매일 이를 ___.', 'I brush my teeth every day.', ['씁니다', '닦습니다', '읽습니다', '고릅니다'], 1),
+          q('64-s1-31', 'Section 1', 31, '___ 답을 고르십시오.', 'Please select the correct answer.', ['중요한', '알맞은', '새로운', '긴'], 1),
+          q('64-s1-32', 'Section 1', 32, '알맞은 단어를 ___.', 'Please write the appropriate word.', ['쓰십시오', '읽으십시오', '푸십시오', '고르십시오'], 0),
+          q('64-s1-33', 'Section 1', 33, '중요한 것은 ___.', 'What is important is health.', ['학교입니다', '건강입니다', '이름입니다', '학생입니다'], 1),
+          q('64-s1-34', 'Section 1', 34, '___은 제 가방입니다.', 'This is my bag.', ['저것', '이것', '그것', '무엇'], 1),
+          q('64-s1-35', 'Section 1', 35, '___은 우리 학교 건물입니다.', 'That is our school building.', ['이것', '저것', '그것', '무엇'], 1),
+          q('64-s1-36', 'Section 1', 36, '1번 문제를 ___.', 'Please solve question number 1.', ['고르십시오', '쓰십시오', '푸십시오', '읽으십시오'], 2),
+          q('64-s1-37', 'Section 1', 37, '2번 학생이 ___.', 'Student number 2 will give a presentation.', ['발표하겠습니다', '공부하겠습니다', '읽겠습니다', '씁니다'], 0),
+          q('64-s1-38', 'Section 1', 38, '저는 일기를 ___.', 'I write a diary.', ['고릅니다', '읽습니다', '씁니다', '풉니다'], 2),
+          q('64-s1-39', 'Section 1', 39, '___을 쓰십시오.', 'Please write your name.', ['단어', '답', '이름', '문제'], 2),
+          q('64-s1-40', 'Section 1', 40, '저는 매일 이를 ___.', 'I brush my teeth every day.', ['읽습니다', '닦습니다', '씁니다', '고릅니다'], 1),
+
+          // Part 2 (1–40) -> Answer Key: B,C,C,B,A,C,B,B,C,B, C,B,B,B,C,B,C,B,B,B, C,B,A,B,B,A,C,B,B,C, A,C,B,A,B,A,B,B,B,B
+          q('64-p2-01', 'Part 2', 1, '3번 답이 ___.', 'Answer number 3 is correct.', ['어렵습니다', '맞습니다', '틀립니다', '있습니다'], 1),
+          q('64-p2-02', 'Part 2', 2, '우리 가족은 모두 ___ 명입니다.', 'There are five people in my family.', ['네', '여섯', '다섯', '일곱'], 2),
+          q('64-p2-03', 'Part 2', 3, '‘ㄱ’은 ___.', "‘ㄱ’ is a consonant.", ['모음입니다', '음절입니다', '자음입니다', '단어입니다'], 2),
+          q('64-p2-04', 'Part 2', 4, '한국어 ___ 구조를 배웁니다.', 'I learn the structure of Korean syllables.', ['자음', '음절', '단어', '문장'], 1),
+          q('64-p2-05', 'Part 2', 5, '이 건물의 ___는 매우 복잡합니다.', 'The structure of this building is very complicated.', ['구조', '모양', '이름', '크기'], 0),
+          q('64-p2-06', 'Part 2', 6, '위험하니까 빨리 ___.', "It's dangerous, so please go quickly.", ['오세요', '앉으세요', '가세요', '읽으세요'], 2),
+          q('64-p2-07', 'Part 2', 7, '먼저 ___. 저는 조금 있다가 갈게요.', "Please go first. I'll go a little later.", ['오세요', '가세요', '읽으세요', '쓰세요'], 1),
+          q('64-p2-08', 'Part 2', 8, '우리 집 ___는 아주 똑똑합니다.', 'Our dog is very smart.', ['고양이', '개', '게', '새'], 1),
+          q('64-p2-09', 'Part 2', 9, '저는 ___를 좋아해서 자주 먹습니다.', 'I like crab, so I eat it often.', ['개', '생선', '게', '닭'], 2),
+          q('64-p2-10', 'Part 2', 10, '___는 한국어를 배우고 있습니다.', 'I am learning Korean.', ['우리는', '나는', '그는', '아이는'], 1),
+          q('64-p2-11', 'Part 2', 11, '3번 ___이 맞습니다.', 'Answer number 3 is correct.', ['문제', '질문', '답', '단어'], 2),
+          q('64-p2-12', 'Part 2', 12, '우리 ___은 모두 다섯 명입니다.', 'There are five people in my family.', ['학교', '가족', '친구', '반'], 1),
+          q('64-p2-13', 'Part 2', 13, '‘ㄱ’은 ___입니다.', "‘ㄱ’ is a consonant.", ['모음', '자음', '음절', '글'], 1),
+          q('64-p2-14', 'Part 2', 14, '한국어 음절 ___를 배웁니다.', 'I learn the structure of Korean syllables.', ['단어', '구조', '발음', '문장'], 1),
+          q('64-p2-15', 'Part 2', 15, '이 건물의 구조는 매우 ___.', 'The structure of this building is very complicated.', ['쉽습니다', '큽니다', '복잡합니다', '깨끗합니다'], 2),
+          q('64-p2-16', 'Part 2', 16, '위험하니까 ___ 가세요.', "It's dangerous, so please go quickly.", ['천천히', '빨리', '조용히', '먼저'], 1),
+          q('64-p2-17', 'Part 2', 17, '___ 가세요. 저는 조금 있다가 갈게요.', "Please go first. I'll go a little later.", ['빨리', '나중에', '먼저', '지금'], 2),
+          q('64-p2-18', 'Part 2', 18, '우리 집 개는 아주 ___.', 'Our dog is very smart.', ['귀엽습니다', '똑똑합니다', '큽니다', '빠릅니다'], 1),
+          q('64-p2-19', 'Part 2', 19, '저는 게를 좋아해서 자주 ___.', 'I like crab, so I eat it often.', ['읽습니다', '먹습니다', '갑니다', '배웁니다'], 1),
+          q('64-p2-20', 'Part 2', 20, '나는 한국어를 ___.', 'I am learning Korean.', ['먹고 있습니다', '배우고 있습니다', '쓰고 있습니다', '읽고 있습니다'], 1),
+          q('64-p2-21', 'Part 2', 21, '___ 답이 맞습니다.', 'Answer number 3 is correct.', ['2번', '4번', '3번', '5번'], 2),
+          q('64-p2-22', 'Part 2', 22, '우리 가족은 ___ 다섯 명입니다.', 'There are five people in my family.', ['자주', '모두', '아주', '먼저'], 1),
+          q('64-p2-23', 'Part 2', 23, '‘ㄱ’은 자음___.', "‘ㄱ’ is a consonant.", ['입니다', '합니다', '있습니다', '갑니다'], 0),
+          q('64-p2-24', 'Part 2', 24, '___ 음절 구조를 배웁니다.', 'I learn the structure of Korean syllables.', ['영어', '한국어', '일본어', '중국어'], 1),
+          q('64-p2-25', 'Part 2', 25, '이 ___의 구조는 매우 복잡합니다.', 'The structure of this building is very complicated.', ['학교', '건물', '집', '방'], 1),
+          q('64-p2-26', 'Part 2', 26, '위험하니까 빨리 ___.', "It's dangerous, so please go quickly.", ['가세요', '오세요', '읽으세요', '쓰세요'], 0),
+          q('64-p2-27', 'Part 2', 27, '먼저 가세요. 저는 조금 있다가 ___.', "Please go first. I'll go a little later.", ['읽을게요', '먹을게요', '갈게요', '배울게요'], 2),
+          q('64-p2-28', 'Part 2', 28, '우리 집 ___는 아주 똑똑합니다.', 'Our dog is very smart.', ['게', '개', '고기', '새'], 1),
+          q('64-p2-29', 'Part 2', 29, '저는 ___를 좋아해서 자주 먹습니다.', 'I like crab, so I eat it often.', ['개', '게', '닭', '오이'], 1),
+          q('64-p2-30', 'Part 2', 30, '나는 ___를 배우고 있습니다.', 'I am learning Korean.', ['영어', '일본어', '한국어', '중국어'], 2),
+          q('64-p2-31', 'Part 2', 31, '3번 답이 ___.', 'Answer number 3 is correct.', ['맞습니다', '어렵습니다', '복잡합니다', '큽니다'], 0),
+          q('64-p2-32', 'Part 2', 32, '우리 가족은 모두 ___ 명입니다.', 'There are five people in my family.', ['세', '네', '다섯', '여섯'], 2),
+          q('64-p2-33', 'Part 2', 33, '‘ㄱ’은 ___입니다.', "‘ㄱ’ is a consonant.", ['모음', '자음', '단어', '문장'], 1),
+          q('64-p2-34', 'Part 2', 34, '한국어 음절 ___를 배웁니다.', 'I learn the structure of Korean syllables.', ['구조', '단어', '뜻', '자음'], 0),
+          q('64-p2-35', 'Part 2', 35, '이 건물의 ___는 매우 복잡합니다.', 'The structure of this building is very complicated.', ['이름', '구조', '색깔', '위치'], 1),
+          q('64-p2-36', 'Part 2', 36, '위험하니까 빨리 ___.', "It's dangerous, so please go quickly.", ['가세요', '오세요', '앉으세요', '읽으세요'], 0),
+          q('64-p2-37', 'Part 2', 37, '___ 가세요. 저는 조금 있다가 갈게요.', "Please go first. I'll go a little later.", ['나중에', '먼저', '빨리', '천천히'], 1),
+          q('64-p2-38', 'Part 2', 38, '우리 집 개는 아주 ___.', 'Our dog is very smart.', ['귀엽습니다', '똑똑합니다', '작습니다', '빠릅니다'], 1),
+          q('64-p2-39', 'Part 2', 39, '저는 게를 좋아해서 자주 ___.', 'I like crab, so I eat it often.', ['읽습니다', '먹습니다', '씁니다', '갑니다'], 1),
+          q('64-p2-40', 'Part 2', 40, '나는 한국어를 ___ 있습니다.', 'I am learning Korean.', ['읽고', '배우고', '먹고', '듣고'], 1),
+        ],
+      },
+
+      // ===================================================================
+      // SET 65 (#practice-65): KOREAN VOCAB PRACTICE 8
+      // Section 1 (1–40) = 40 questions
+      // ===================================================================
+      {
+        id: 'practice-65',
+        setNumber: 65,
+        title: 'KOREAN VOCAB PRACTICE 8',
+        scope: 'Section 1 (1–40)',
+        questions: [
+          // Answer Key: B,B,C,B,C,C,C,A,A,C, B,B,B,B,C,B,B,C,C,B, B,B,A,B,C,B,B,B,B,B, B,A,C,B,B,A,C,C,A,B
+          q('65-s1-01', 'Section 1', 1, '___ 답이 맞습니다.', 'Number 3 is correct.', ['오번', '삼번', '육번', '구번'], 1),
+          q('65-s1-02', 'Section 1', 2, '___ 문제를 먼저 푸세요.', 'Please solve question number 4 first.', ['칠번', '사번', '십번', '일번'], 1),
+          q('65-s1-03', 'Section 1', 3, '___ 학생이 질문했습니다.', 'Student number 5 asked a question.', ['육번', '팔번', '오번', '삼번'], 2),
+          q('65-s1-04', 'Section 1', 4, '___ 버스를 타세요.', 'Take bus number 6.', ['팔번', '육번', '구번', '칠번'], 1),
+          q('65-s1-05', 'Section 1', 5, '___ 문장을 읽으십시오.', 'Please read sentence number 7.', ['십번', '오번', '칠번', '구번'], 2),
+          q('65-s1-06', 'Section 1', 6, '___ 자리에 앉으세요.', 'Please sit in seat number 8.', ['육번', '구번', '팔번', '사번'], 2),
+          q('65-s1-07', 'Section 1', 7, '___ 문제는 쉽습니다.', 'Question number 9 is easy.', ['삼번', '팔번', '구번', '십번'], 2),
+          q('65-s1-08', 'Section 1', 8, '___까지 모두 쓰십시오.', 'Please write up to number 10.', ['십번', '육번', '팔번', '오번'], 0),
+          q('65-s1-09', 'Section 1', 9, '저는 한국에서 공부하___.', 'I want to study in Korea.', ['고 싶어요', '입니다', '했어요', '았어요'], 0),
+          q('65-s1-10', 'Section 1', 10, '___를 보고 길을 찾으세요.', 'Please find the way by looking at a map.', ['시계', '신문', '지도', '책'], 2),
+          q('65-s1-11', 'Section 1', 11, '삼번 ___이 맞습니다.', 'Number 3 is correct.', ['질문', '답', '문장', '문제'], 1),
+          q('65-s1-12', 'Section 1', 12, '사번 ___를 먼저 푸세요.', 'Please solve question number 4 first.', ['문장', '문제', '시험', '글'], 1),
+          q('65-s1-13', 'Section 1', 13, '오번 학생이 ___.', 'Student number 5 asked a question.', ['발표했습니다', '질문했습니다', '대답했습니다', '공부했습니다'], 1),
+          q('65-s1-14', 'Section 1', 14, '육번 ___를 타세요.', 'Take bus number 6.', ['기차', '버스', '택시', '지하철'], 1),
+          q('65-s1-15', 'Section 1', 15, '칠번 ___을 읽으십시오.', 'Please read sentence number 7.', ['문제', '글', '문장', '책'], 2),
+          q('65-s1-16', 'Section 1', 16, '팔번 ___에 앉으세요.', 'Please sit in seat number 8.', ['교실', '자리', '의자', '방'], 1),
+          q('65-s1-17', 'Section 1', 17, '구번 문제는 ___.', 'Question number 9 is easy.', ['어렵습니다', '쉽습니다', '깁니다', '짧습니다'], 1),
+          q('65-s1-18', 'Section 1', 18, '십번까지 ___ 쓰십시오.', 'Please write up to number 10.', ['조금', '먼저', '모두', '다시'], 2),
+          q('65-s1-19', 'Section 1', 19, '저는 ___에서 공부하고 싶어요.', 'I want to study in Korea.', ['일본', '미국', '한국', '학교'], 2),
+          q('65-s1-20', 'Section 1', 20, '지도를 보고 ___을 찾으세요.', 'Please find the way by looking at a map.', ['사람', '길', '집', '학교'], 1),
+          q('65-s1-21', 'Section 1', 21, '삼번 답이 ___.', 'Number 3 is correct.', ['쉽습니다', '맞습니다', '어렵습니다', '끝났습니다'], 1),
+          q('65-s1-22', 'Section 1', 22, '사번 문제를 먼저 ___.', 'Please solve question number 4 first.', ['읽으세요', '푸세요', '쓰세요', '보세요'], 1),
+          q('65-s1-23', 'Section 1', 23, '오번 학생이 ___.', 'Student number 5 asked a question.', ['질문했습니다', '발표했습니다', '앉았습니다', '왔습니다'], 0),
+          q('65-s1-24', 'Section 1', 24, '육번 버스를 ___.', 'Take bus number 6.', ['보세요', '타세요', '기다리세요', '찾으세요'], 1),
+          q('65-s1-25', 'Section 1', 25, '칠번 문장을 ___.', 'Please read sentence number 7.', ['쓰십시오', '외우십시오', '읽으십시오', '고르십시오'], 2),
+          q('65-s1-26', 'Section 1', 26, '팔번 자리에 ___.', 'Please sit in seat number 8.', ['서세요', '앉으세요', '오세요', '가세요'], 1),
+          q('65-s1-27', 'Section 1', 27, '구번 문제는 ___.', 'Question number 9 is easy.', ['어렵습니다', '쉽습니다', '깁니다', '복잡합니다'], 1),
+          q('65-s1-28', 'Section 1', 28, '십번까지 모두 ___.', 'Please write up to number 10.', ['읽으십시오', '쓰십시오', '들으십시오', '말하십시오'], 1),
+          q('65-s1-29', 'Section 1', 29, '저는 한국에서 ___.', 'I want to study in Korea.', ['여행했어요', '공부하고 싶어요', '일했어요', '살았어요'], 1),
+          q('65-s1-30', 'Section 1', 30, '지도를 보고 길을 ___.', 'Please find the way by looking at a map.', ['잃으세요', '찾으세요', '배우세요', '만드세요'], 1),
+          q('65-s1-31', 'Section 1', 31, '___ 답이 맞습니다.', 'Number 3 is correct.', ['사번', '삼번', '팔번', '십번'], 1),
+          q('65-s1-32', 'Section 1', 32, '___ 문제를 먼저 푸세요.', 'Please solve question number 4 first.', ['사번', '칠번', '구번', '육번'], 0),
+          q('65-s1-33', 'Section 1', 33, '___ 학생이 질문했습니다.', 'Student number 5 asked a question.', ['팔번', '삼번', '오번', '구번'], 2),
+          q('65-s1-34', 'Section 1', 34, '___ 버스를 타세요.', 'Take bus number 6.', ['칠번', '육번', '십번', '팔번'], 1),
+          q('65-s1-35', 'Section 1', 35, '___ 문장을 읽으십시오.', 'Please read sentence number 7.', ['구번', '칠번', '육번', '오번'], 1),
+          q('65-s1-36', 'Section 1', 36, '___ 자리에 앉으세요.', 'Please sit in seat number 8.', ['팔번', '구번', '사번', '삼번'], 0),
+          q('65-s1-37', 'Section 1', 37, '___ 문제는 쉽습니다.', 'Question number 9 is easy.', ['십번', '오번', '구번', '육번'], 2),
+          q('65-s1-38', 'Section 1', 38, '___까지 모두 쓰십시오.', 'Please write up to number 10.', ['팔번', '구번', '십번', '칠번'], 2),
+          q('65-s1-39', 'Section 1', 39, '저는 한국에서 공부하___.', 'I want to study in Korea.', ['고 싶어요', '았습니다', '입니다', '었어요'], 0),
+          q('65-s1-40', 'Section 1', 40, '___를 보고 길을 찾으세요.', 'Please find the way by looking at a map.', ['시계', '지도', '사진', '신문'], 1),
+        ],
+      },
+
+      // ===================================================================
+      // SET 66 (#practice-66): KOREAN VOCAB PRACTICE 7
+      // Section 1 (1–40) + Part 2 (1–40) = 80 questions
+      // ===================================================================
+      {
+        id: 'practice-66',
+        setNumber: 66,
+        title: 'KOREAN VOCAB PRACTICE 7',
+        scope: 'Section 1 (1–40) + Part 2 (1–40)',
+        questions: [
+          // Section 1 (1–40) -> Answer Key: B,B,C,B,C,C,B,C,B,B, B,B,C,C,C,B,B,C,B,B, B,B,B,B,B,B,B,A,B,B, B,B,B,B,B,B,A,C,C,B
+          q('66-s1-01', 'Section 1', 1, '빨리 ___!(Come quickly!)', 'Come quickly!', ['가', '와', '먹어', '앉아'], 1),
+          q('66-s1-02', 'Section 1', 2, '안으로 ___.', 'Please come inside.', ['가세요', '오세요', '앉으세요', '보세요'], 1),
+          q('66-s1-03', 'Section 1', 3, '___가 아파서 병원에 갔습니다.', 'I went to the hospital because my stomach hurt.', ['머리', '다리', '위', '손'], 2),
+          q('66-s1-04', 'Section 1', 4, '___, 알겠습니다.', 'Yes, I understand.', ['아니요', '네', '왜', '글쎄요'], 1),
+          q('66-s1-05', 'Section 1', 5, '___ 학교에 늦었어요?', 'Why were you late to school?', ['언제', '어디', '왜', '누구'], 2),
+          q('66-s1-06', 'Section 1', 6, '___로 종이를 자르세요.', 'Please cut the paper with scissors.', ['칼', '연필', '가위', '자'], 2),
+          q('66-s1-07', 'Section 1', 7, '___가 약을 처방해 주었습니다.', 'The doctor prescribed medicine.', ['간호사', '의사', '선생님', '약사'], 1),
+          q('66-s1-08', 'Section 1', 8, '___에 앉으세요.', 'Please sit on the chair.', ['침대', '바닥', '의자', '책상'], 2),
+          q('66-s1-09', 'Section 1', 9, '재미있는 ___를 들었습니다.', 'I heard an interesting story.', ['노래', '얘기', '뉴스', '소리'], 1),
+          q('66-s1-10', 'Section 1', 10, '친구와 오래 ___.', 'I talked with a friend for a long time.', ['공부했습니다', '얘기했습니다', '놀았습니다', '걸었습니다'], 1),
+          q('66-s1-11', 'Section 1', 11, '___ 와!(Come quickly!)', 'Come quickly!', ['천천히', '빨리', '내일', '지금'], 1),
+          q('66-s1-12', 'Section 1', 12, '___으로 오세요.', 'Please come inside.', ['밖', '안', '집', '학교'], 1),
+          q('66-s1-13', 'Section 1', 13, '위가 아파서 ___에 갔습니다.', 'I went to the hospital because my stomach hurt.', ['학교', '약국', '병원', '회사'], 2),
+          q('66-s1-14', 'Section 1', 14, '네, ___.', 'Yes, I understand.', ['감사합니다', '죄송합니다', '알겠습니다', '안녕하세요'], 2),
+          q('66-s1-15', 'Section 1', 15, '왜 ___에 늦었어요?', 'Why were you late to school?', ['회사', '집', '학교', '시장'], 2),
+          q('66-s1-16', 'Section 1', 16, '가위로 ___를 자르세요.', 'Please cut the paper with scissors.', ['나무', '종이', '천', '끈'], 1),
+          q('66-s1-17', 'Section 1', 17, '의사가 ___을 처방해 주었습니다.', 'The doctor prescribed medicine.', ['음식', '약', '물', '주스'], 1),
+          q('66-s1-18', 'Section 1', 18, '의자에 ___.', 'Please sit on the chair.', ['서세요', '누우세요', '앉으세요', '오세요'], 2),
+          q('66-s1-19', 'Section 1', 19, '___ 얘기를 들었습니다.', 'I heard an interesting story.', ['짧은', '재미있는', '슬픈', '긴'], 1),
+          q('66-s1-20', 'Section 1', 20, '친구와 ___ 얘기했습니다.', 'I talked with a friend for a long time.', ['잠깐', '오래', '자주', '같이'], 1),
+          q('66-s1-21', 'Section 1', 21, '빨리 ___.', 'Come quickly!', ['뛰어', '와', '들어와', '가'], 1),
+          q('66-s1-22', 'Section 1', 22, '안으로 ___.', 'Please come inside.', ['들어가세요', '오세요', '나가세요', '앉으세요'], 1),
+          q('66-s1-23', 'Section 1', 23, '위가 아파서 병원에 ___.', 'I went to the hospital because my stomach hurt.', ['왔습니다', '갔습니다', '있습니다', '만났습니다'], 1),
+          q('66-s1-24', 'Section 1', 24, '네, ___.', 'Yes, I understand.', ['모르겠습니다', '알겠습니다', '괜찮습니다', '감사합니다'], 1),
+          q('66-s1-25', 'Section 1', 25, '왜 학교에 ___?', 'Why were you late to school?', ['갔어요', '늦었어요', '왔어요', '쉬었어요'], 1),
+          q('66-s1-26', 'Section 1', 26, '가위로 종이를 ___.', 'Please cut the paper with scissors.', ['접으세요', '자르세요', '쓰세요', '그리세요'], 1),
+          q('66-s1-27', 'Section 1', 27, '의사가 약을 ___ 주었습니다.', 'The doctor prescribed medicine.', ['만들', '처방해', '가져다', '찾'], 1),
+          q('66-s1-28', 'Section 1', 28, '의자에 ___.', 'Please sit on the chair.', ['앉으세요', '서세요', '오세요', '쉬세요'], 0),
+          q('66-s1-29', 'Section 1', 29, '재미있는 얘기를 ___.', 'I heard an interesting story.', ['읽었습니다', '들었습니다', '말했습니다', '썼습니다'], 1),
+          q('66-s1-30', 'Section 1', 30, '친구와 오래 ___.', 'I talked with a friend for a long time.', ['공부했습니다', '얘기했습니다', '일했습니다', '여행했습니다'], 1),
+          q('66-s1-31', 'Section 1', 31, '___ 와!(Come quickly!)', 'Come quickly!', ['천천히', '빨리', '어제', '나중에'], 1),
+          q('66-s1-32', 'Section 1', 32, '___ 오세요.', 'Please come inside.', ['밖으로', '안으로', '집에서', '학교에서'], 1),
+          q('66-s1-33', 'Section 1', 33, '___가 아파서 병원에 갔습니다.', 'I went to the hospital because my stomach hurt.', ['다리', '위', '손', '눈'], 1),
+          q('66-s1-34', 'Section 1', 34, '___, 알겠습니다.', 'Yes, I understand.', ['아니요', '네', '왜요', '글쎄요'], 1),
+          q('66-s1-35', 'Section 1', 35, '___ 학교에 늦었어요?', 'Why were you late to school?', ['언제', '왜', '누구', '어디'], 1),
+          q('66-s1-36', 'Section 1', 36, '___로 종이를 자르세요.', 'Please cut the paper with scissors.', ['칼', '가위', '연필', '펜'], 1),
+          q('66-s1-37', 'Section 1', 37, '___가 약을 처방해 주었습니다.', 'The doctor prescribed medicine.', ['의사', '선생님', '약사', '간호사'], 0),
+          q('66-s1-38', 'Section 1', 38, '___에 앉으세요.', 'Please sit on the chair.', ['책상', '바닥', '의자', '소파'], 2),
+          q('66-s1-39', 'Section 1', 39, '재미있는 ___를 들었습니다.', 'I heard an interesting story.', ['노래', '소리', '얘기', '편지'], 2),
+          q('66-s1-40', 'Section 1', 40, '친구와 오래 ___.', 'I talked with a friend for a long time.', ['만났습니다', '얘기했습니다', '공부했습니다', '놀았습니다'], 1),
+
+          // Part 2 (1–40) -> Answer Key: B,B,B,B,B,B,C,C,B,C, B,B,B,B,B,B,B,B,B,C, B,A,B,A,B,C,B,B,B,B, B,B,B,B,B,A,B,B,A,B
+          q('66-p2-01', 'Part 2', 1, '그 ___는 그림을 잘 그립니다.', 'That painter draws well.', ['의사', '화가', '학생', '배우'], 1),
+          q('66-p2-02', 'Part 2', 2, '___ 두 개 주세요.', 'Please give me two apples.', ['바나나', '사과', '오이', '포도'], 1),
+          q('66-p2-03', 'Part 2', 3, '음악을 크게 들어서 ___가 아픕니다.', 'My ears hurt because I listened to loud music.', ['머리', '귀', '눈', '손'], 1),
+          q('66-p2-04', 'Part 2', 4, '___를 보고 시간을 확인했습니다.', 'I checked the time by looking at the clock.', ['달력', '시계', '지도', '책'], 1),
+          q('66-p2-05', 'Part 2', 5, '___ 여러 나라를 여행하고 싶습니다.', 'I want to travel to many countries in the world.', ['한국', '세계', '도시', '공원'], 1),
+          q('66-p2-06', 'Part 2', 6, '농장에서 ___를 키웁니다.', 'They raise pigs on the farm.', ['소', '돼지', '닭', '말'], 1),
+          q('66-p2-07', 'Part 2', 7, '저는 ___를 좋아합니다.', 'I like pork.', ['소고기', '닭고기', '돼지고기', '생선'], 2),
+          q('66-p2-08', 'Part 2', 8, '날씨가 추워서 ___를 입었습니다.', 'I wore a sweater because it was cold.', ['치마', '모자', '스웨터', '양말'], 2),
+          q('66-p2-09', 'Part 2', 9, '___ 학생부터 발표하세요.', 'Student number 1, please present first.', ['이번', '일번', '삼번', '오번'], 1),
+          q('66-p2-10', 'Part 2', 10, '___ 시험은 조금 어려웠습니다.', 'This exam was a bit difficult.', ['지난', '다음', '이번', '첫'], 2),
+          q('66-p2-11', 'Part 2', 11, '그 화가는 ___을 잘 그립니다.', 'That painter draws well.', ['글씨', '그림', '사진', '건물'], 1),
+          q('66-p2-12', 'Part 2', 12, '사과 ___ 개 주세요.', 'Please give me two apples.', ['세', '두', '네', '다섯'], 1),
+          q('66-p2-13', 'Part 2', 13, '음악을 ___ 들어서 귀가 아픕니다.', 'My ears hurt because I listened to loud music.', ['조용히', '크게', '천천히', '자주'], 1),
+          q('66-p2-14', 'Part 2', 14, '시계를 보고 ___을 확인했습니다.', 'I checked the time by looking at the clock.', ['날짜', '시간을', '약속을', '요일을'], 1),
+          q('66-p2-15', 'Part 2', 15, '세계 여러 ___를 여행하고 싶습니다.', 'I want to travel to many countries in the world.', ['사람', '나라', '도시', '학교'], 1),
+          q('66-p2-16', 'Part 2', 16, '농장에서 돼지를 ___.', 'They raise pigs on the farm.', ['먹습니다', '키웁니다', '봅니다', '팝니다'], 1),
+          q('66-p2-17', 'Part 2', 17, '저는 돼지고기를 ___.', 'I like pork.', ['만듭니다', '좋아합니다', '팝니다', '배웁니다'], 1),
+          q('66-p2-18', 'Part 2', 18, '날씨가 ___서 스웨터를 입었습니다.', 'I wore a sweater because it was cold.', ['더워', '추워', '좋아', '맑아'], 1),
+          q('66-p2-19', 'Part 2', 19, '일번 학생부터 ___.', 'Student number 1, please present first.', ['공부하세요', '발표하세요', '들어오세요', '앉으세요'], 1),
+          q('66-p2-20', 'Part 2', 20, '이번 시험은 조금 ___.', 'This exam was a bit difficult.', ['쉬웠습니다', '재미있었습니다', '어려웠습니다', '길었습니다'], 2),
+          q('66-p2-21', 'Part 2', 21, '그 ___는 그림을 잘 그립니다.', 'That painter draws well.', ['배우', '화가', '경찰', '학생'], 1),
+          q('66-p2-22', 'Part 2', 22, '___ 두 개 주세요.', 'Please give me two apples.', ['사과', '포도', '딸기', '바나나'], 0),
+          q('66-p2-23', 'Part 2', 23, '음악을 크게 들어서 ___가 아픕니다.', 'My ears hurt because I listened to loud music.', ['코', '귀', '입', '발'], 1),
+          q('66-p2-24', 'Part 2', 24, '___를 보고 시간을 확인했습니다.', 'I checked the time by looking at the clock.', ['시계', '달력', '신문', '지도'], 0),
+          q('66-p2-25', 'Part 2', 25, '___ 여러 나라를 여행하고 싶습니다.', 'I want to travel to many countries in the world.', ['서울', '세계', '한국', '아시아'], 1),
+          q('66-p2-26', 'Part 2', 26, '농장에서 ___를 키웁니다.', 'They raise pigs on the farm.', ['닭', '말', '돼지', '개'], 2),
+          q('66-p2-27', 'Part 2', 27, '저는 ___를 좋아합니다.', 'I like pork.', ['생선', '돼지고기', '소고기', '치킨'], 1),
+          q('66-p2-28', 'Part 2', 28, '날씨가 추워서 ___를 입었습니다.', 'I wore a sweater because it was cold.', ['코트', '스웨터', '셔츠', '모자'], 1),
+          q('66-p2-29', 'Part 2', 29, '___ 학생부터 발표하세요.', 'Student number 1, please present first.', ['이번', '일번', '사번', '오번'], 1),
+          q('66-p2-30', 'Part 2', 30, '___ 시험은 조금 어려웠습니다.', 'This exam was a bit difficult.', ['다음', '이번', '첫', '어제'], 1),
+          q('66-p2-31', 'Part 2', 31, '그 화가는 그림을 잘 ___.', 'That painter draws well.', ['씁니다', '그립니다', '만듭니다', '봅니다'], 1),
+          q('66-p2-32', 'Part 2', 32, '사과 두 개 ___.', 'Please give me two apples.', ['먹습니다', '주세요', '삽니다', '있습니다'], 1),
+          q('66-p2-33', 'Part 2', 33, '음악을 크게 들어서 귀가 ___.', 'My ears hurt because I listened to loud music.', ['좋습니다', '아픕니다', '큽니다', '작습니다'], 1),
+          q('66-p2-34', 'Part 2', 34, '시계를 보고 시간을 ___.', 'I checked the time by looking at the clock.', ['배웠습니다', '확인했습니다', '잊었습니다', '말했습니다'], 1),
+          q('66-p2-35', 'Part 2', 35, '세계 여러 나라를 ___ 싶습니다.', 'I want to travel to many countries in the world.', ['공부하고', '여행하고', '만나고', '살고'], 1),
+          q('66-p2-36', 'Part 2', 36, '농장에서 돼지를 ___.', 'They raise pigs on the farm.', ['키웁니다', '잡습니다', '찾습니다', '씻습니다'], 0),
+          q('66-p2-37', 'Part 2', 37, '저는 돼지고기를 ___.', 'I like pork.', ['먹습니다', '좋아합니다', '팝니다', '삽니다'], 1),
+          q('66-p2-38', 'Part 2', 38, '날씨가 추워서 스웨터를 ___.', 'I wore a sweater because it was cold.', ['샀습니다', '입었습니다', '만들었습니다', '벗었습니다'], 1),
+          q('66-p2-39', 'Part 2', 39, '일번 학생부터 ___.', 'Student number 1, please present first.', ['발표하세요', '오세요', '쉬세요', '가세요'], 0),
+          q('66-p2-40', 'Part 2', 40, '이번 시험은 조금 ___.', 'This exam was a bit difficult.', ['쉬웠습니다', '어려웠습니다', '재미있었습니다', '길었습니다'], 1),
+        ],
+      },
+
+      // ===================================================================
+      // SET 67 (#practice-67): KOREAN VOCAB PRACTICE 6
+      // Section 1 (1–40) = 40 questions
+      // ===================================================================
+      {
+        id: 'practice-67',
+        setNumber: 67,
+        title: 'KOREAN VOCAB PRACTICE 6',
+        scope: 'Section 1 (1–40)',
+        questions: [
+          // Answer Key: C,B,C,B,C,C,C,B,C,A, C,B,B,B,B,B,B,B,B,B, B,B,B,B,B,B,B,B,A,B, B,A,A,B,A,B,A,B,B,C
+          q('67-s1-01', 'Section 1', 1, '저는 매일 아침 ___를 마십니다.', 'I drink milk every morning.', ['물', '주스', '우유', '커피'], 2),
+          q('67-s1-02', 'Section 1', 2, '편지를 보내려고 ___를 샀습니다.', 'I bought a stamp to send a letter.', ['봉투', '우표', '편지지', '연필'], 1),
+          q('67-s1-03', 'Section 1', 3, '서울행 기차___를 예매했습니다.', 'I reserved a ticket to Seoul.', ['시간', '역', '표', '자리'], 2),
+          q('67-s1-04', 'Section 1', 4, '___가 없어서 조금 빌렸습니다.', 'I borrowed some tissue because there was none.', ['종이', '휴지', '책', '펜'], 1),
+          q('67-s1-05', 'Section 1', 5, '___를 보고 날씨를 확인했습니다.', 'I checked the weather by watching the news.', ['영화', '신문', '뉴스', '드라마'], 2),
+          q('67-s1-06', 'Section 1', 6, '저는 사과___ 먹습니다.', 'I eat apples.', ['는', '이', '을', '와'], 2),
+          q('67-s1-07', 'Section 1', 7, '저는 시장에서 과일을 ___.', 'I buy fruit at the market.', ['팝니다', '먹습니다', '삽니다', '만듭니다'], 2),
+          q('67-s1-08', 'Section 1', 8, '어제 새 가방을 ___.', 'I bought a new bag yesterday.', ['받았습니다', '샀습니다', '만들었습니다', '찾았습니다'], 1),
+          q('67-s1-09', 'Section 1', 9, '저___ 학생입니다.', 'I am a student.', ['을', '이', '는', '에'], 2),
+          q('67-s1-10', 'Section 1', 10, '저녁에 ___을 먹었습니다.', 'I ate chicken in the evening.', ['치킨', '피자', '김치', '국수'], 0),
+          q('67-s1-11', 'Section 1', 11, '저는 매일 ___ 우유를 마십니다.', 'I drink milk every morning.', ['저녁', '밤', '아침', '점심'], 2),
+          q('67-s1-12', 'Section 1', 12, '___를 보내려고 우표를 샀습니다.', 'I bought a stamp to send a letter.', ['소포', '편지', '선물', '카드'], 1),
+          q('67-s1-13', 'Section 1', 13, '서울행 ___를 예매했습니다.', 'I reserved a ticket to Seoul.', ['버스', '기차표', '비행기', '택시'], 1),
+          q('67-s1-14', 'Section 1', 14, '휴지가 없어서 조금 ___.', 'I borrowed some tissue because there was none.', ['샀습니다', '빌렸습니다', '사용했습니다', '찾았습니다'], 1),
+          q('67-s1-15', 'Section 1', 15, '뉴스를 보고 ___를 확인했습니다.', 'I checked the weather by watching the news.', ['시간', '날씨', '길', '지도'], 1),
+          q('67-s1-16', 'Section 1', 16, '저는 ___를 먹습니다.', 'I eat apples.', ['바나나', '사과', '포도', '오이'], 1),
+          q('67-s1-17', 'Section 1', 17, '저는 ___에서 과일을 삽니다.', 'I buy fruit at the market.', ['학교', '시장', '집', '공원'], 1),
+          q('67-s1-18', 'Section 1', 18, '어제 ___ 가방을 샀습니다.', 'I bought a new bag yesterday.', ['오래된', '새', '작은', '큰'], 1),
+          q('67-s1-19', 'Section 1', 19, '저는 ___입니다.', 'I am a student.', ['의사', '학생', '회사원', '경찰'], 1),
+          q('67-s1-20', 'Section 1', 20, '저녁에 치킨을 ___.', 'I ate chicken in the evening.', ['샀습니다', '먹었습니다', '만들었습니다', '주문했습니다'], 1),
+          q('67-s1-21', 'Section 1', 21, '저는 매일 아침 우유를 ___.', 'I drink milk every morning.', ['먹습니다', '마십니다', '만듭니다', '삽니다'], 1),
+          q('67-s1-22', 'Section 1', 22, '편지를 보내려고 우표를 ___.', 'I bought a stamp to send a letter.', ['만들었습니다', '샀습니다', '붙였습니다', '받았습니다'], 1),
+          q('67-s1-23', 'Section 1', 23, '서울행 기차표를 ___.', 'I reserved a ticket to Seoul.', ['사용했습니다', '예매했습니다', '찾았습니다', '잃었습니다'], 1),
+          q('67-s1-24', 'Section 1', 24, '휴지가 없어서 ___ 빌렸습니다.', 'I borrowed some tissue because there was none.', ['많이', '조금', '모두', '다시'], 1),
+          q('67-s1-25', 'Section 1', 25, '뉴스를 보고 날씨를 ___.', 'I checked the weather by watching the news.', ['만들었습니다', '확인했습니다', '배웠습니다', '들었습니다'], 1),
+          q('67-s1-26', 'Section 1', 26, '저는 사과를 ___.', 'I eat apples.', ['삽니다', '먹습니다', '심습니다', '줍니다'], 1),
+          q('67-s1-27', 'Section 1', 27, '저는 시장에서 ___을 삽니다.', 'I buy fruit at the market.', ['채소', '과일', '우유', '빵'], 1),
+          q('67-s1-28', 'Section 1', 28, '___ 새 가방을 샀습니다.', 'I bought a new bag yesterday.', ['오늘', '어제', '내일', '아까'], 1),
+          q('67-s1-29', 'Section 1', 29, '저는 ___입니다.', 'I am a student.', ['학생', '선생님', '요리사', '의사'], 0),
+          q('67-s1-30', 'Section 1', 30, '저녁에 ___을 먹었습니다.', 'I ate chicken in the evening.', ['피자', '치킨', '빵', '국수'], 1),
+          q('67-s1-31', 'Section 1', 31, '저는 매일 아침 ___를 마십니다.', 'I drink milk every morning.', ['차', '우유', '주스', '커피'], 1),
+          q('67-s1-32', 'Section 1', 32, '편지를 보내려고 ___를 샀습니다.', 'I bought a stamp to send a letter.', ['우표', '연필', '책', '종이'], 0),
+          q('67-s1-33', 'Section 1', 33, '서울행 ___를 예매했습니다.', 'I reserved a ticket to Seoul.', ['기차표', '버스', '택시', '비행기'], 0),
+          q('67-s1-34', 'Section 1', 34, '___가 없어서 조금 빌렸습니다.', 'I borrowed some tissue because there was none.', ['책', '휴지', '물', '의자'], 1),
+          q('67-s1-35', 'Section 1', 35, '___를 보고 날씨를 확인했습니다.', 'I checked the weather by watching the news.', ['뉴스', '영화', '만화', '광고'], 0),
+          q('67-s1-36', 'Section 1', 36, '저는 시장에서 과일을 ___.', 'I buy fruit at the market.', ['팝니다', '삽니다', '먹습니다', '줍니다'], 1),
+          q('67-s1-37', 'Section 1', 37, '어제 새 가방을 ___.', 'I bought a new bag yesterday.', ['샀습니다', '만들었습니다', '찾았습니다', '빌렸습니다'], 0),
+          q('67-s1-38', 'Section 1', 38, '저___ 학생입니다.', 'I am a student.', ['와', '는', '가', '에'], 1),
+          q('67-s1-39', 'Section 1', 39, '저녁에 치킨을 ___.', 'I ate chicken in the evening.', ['만들었습니다', '먹었습니다', '샀습니다', '주문했습니다'], 1),
+          q('67-s1-40', 'Section 1', 40, '저는 사과___ 먹습니다.', 'I eat apples.', ['와', '이', '을', '에'], 2),
+        ],
+      },
+
+      // ===================================================================
+      // SET 68 (#practice-68): KOREAN VOCAB PRACTICE 5
+      // Section 1 (1–40) = 40 questions
+      // ===================================================================
+      {
+        id: 'practice-68',
+        setNumber: 68,
+        title: 'KOREAN VOCAB PRACTICE 5',
+        scope: 'Section 1 (1–40)',
+        questions: [
+          // Answer Key: B,A,C,C,C,C,C,B,C,B, B,B,B,B,B,B,B,C,B,B, B,B,B,B,B,B,B,B,A,B, B,B,B,B,B,B,B,B,B,C
+          q('68-s1-01', 'Section 1', 1, '___는 건강에 좋습니다.', 'Tomatoes are good for health.', ['오이', '토마토', '사과', '포도'], 1),
+          q('68-s1-02', 'Section 1', 2, '저녁으로 ___를 먹었습니다.', 'I ate pizza for dinner.', ['피자', '김치', '국수', '빵'], 0),
+          q('68-s1-03', 'Section 1', 3, '___를 한 송이 샀습니다.', 'I bought a bunch of grapes.', ['바나나', '사과', '포도', '딸기'], 2),
+          q('68-s1-04', 'Section 1', 4, '___를 타고 부산에 갔습니다.', 'I went to Busan by train.', ['버스', '자동차', '기차', '비행기'], 2),
+          q('68-s1-05', 'Section 1', 5, '언니가 새 ___를 입었습니다.', 'My older sister wore a new skirt.', ['바지', '모자', '치마', '신발'], 2),
+          q('68-s1-06', 'Section 1', 6, '넘어져서 ___가 났습니다.', 'I fell down and bled.', ['물', '땀', '피', '눈물'], 2),
+          q('68-s1-07', 'Section 1', 7, '오늘은 ___가 많이 옵니다.', 'It is raining heavily today.', ['눈', '바람', '비', '구름'], 2),
+          q('68-s1-08', 'Section 1', 8, '한국어로 ___을 말해 보세요.', 'Please say the days of the week in Korean.', ['날짜', '요일', '시간', '달'], 1),
+          q('68-s1-09', 'Section 1', 9, '___부터 수업이 시작됩니다.', 'Classes start from Monday.', ['화요일', '금요일', '월요일', '토요일'], 2),
+          q('68-s1-10', 'Section 1', 10, '___에 시험이 있습니다.', 'There is an exam on Tuesday.', ['수요일', '화요일', '목요일', '금요일'], 1),
+          q('68-s1-11', 'Section 1', 11, '토마토는 ___에 좋습니다.', 'Tomatoes are good for health.', ['공부', '건강', '운동', '음식'], 1),
+          q('68-s1-12', 'Section 1', 12, '___으로 피자를 먹었습니다.', 'I ate pizza for dinner.', ['점심', '저녁', '아침', '간식'], 1),
+          q('68-s1-13', 'Section 1', 13, '포도를 한 ___ 샀습니다.', 'I bought a bunch of grapes.', ['개', '송이', '병', '장'], 1),
+          q('68-s1-14', 'Section 1', 14, '기차를 타고 ___에 갔습니다.', 'I went to Busan by train.', ['서울', '부산', '대구', '제주'], 1),
+          q('68-s1-15', 'Section 1', 15, '언니가 ___ 치마를 입었습니다.', 'My older sister wore a new skirt.', ['예쁜', '새', '긴', '작은'], 1),
+          q('68-s1-16', 'Section 1', 16, '넘어져서 피가 ___.', 'I fell down and bled.', ['보였습니다', '났습니다', '생겼습니다', '흘렀습니다'], 1),
+          q('68-s1-17', 'Section 1', 17, '오늘은 비가 많이 ___.', 'It is raining heavily today.', ['갑니다', '옵니다', '내립니다', '불어요'], 1),
+          q('68-s1-18', 'Section 1', 18, '___로 요일을 말해 보세요.', 'Please say the days of the week in Korean.', ['영어', '일본어', '한국어', '중국어'], 2),
+          q('68-s1-19', 'Section 1', 19, '월요일부터 ___이 시작됩니다.', 'Classes start from Monday.', ['시험', '수업', '운동', '여행'], 1),
+          q('68-s1-20', 'Section 1', 20, '화요일에 ___이 있습니다.', 'There is an exam on Tuesday.', ['회의', '시험', '약속', '수업'], 1),
+          q('68-s1-21', 'Section 1', 21, '토마토는 건강에 ___.', 'Tomatoes are good for health.', ['나쁩니다', '좋습니다', '필요합니다', '유명합니다'], 1),
+          q('68-s1-22', 'Section 1', 22, '저녁으로 피자를 ___.', 'I ate pizza for dinner.', ['만들었습니다', '먹었습니다', '샀습니다', '주문했습니다'], 1),
+          q('68-s1-23', 'Section 1', 23, '포도를 한 송이 ___.', 'I bought a bunch of grapes.', ['받았습니다', '샀습니다', '먹었습니다', '보았습니다'], 1),
+          q('68-s1-24', 'Section 1', 24, '기차를 타고 부산에 ___.', 'I went to Busan by train.', ['왔습니다', '갔습니다', '살았습니다', '만났습니다'], 1),
+          q('68-s1-25', 'Section 1', 25, '언니가 새 치마를 ___.', 'My older sister wore a new skirt.', ['샀습니다', '입었습니다', '만들었습니다', '벗었습니다'], 1),
+          q('68-s1-26', 'Section 1', 26, '___서 피가 났습니다.', 'I fell down and bled.', ['뛰어서', '넘어져서', '웃어서', '일어나서'], 1),
+          q('68-s1-27', 'Section 1', 27, '오늘은 비가 ___ 옵니다.', 'It is raining heavily today.', ['조금', '많이', '자주', '빨리'], 1),
+          q('68-s1-28', 'Section 1', 28, '한국어로 요일을 ___ 보세요.', 'Please say the days of the week in Korean.', ['읽어', '말해', '배워', '써'], 1),
+          q('68-s1-29', 'Section 1', 29, '___부터 수업이 시작됩니다.', 'Classes start from Monday.', ['월요일', '수요일', '목요일', '금요일'], 0),
+          q('68-s1-30', 'Section 1', 30, '화요일에 시험이 ___.', 'There is an exam on Tuesday.', ['갑니다', '있습니다', '만납니다', '끝납니다'], 1),
+          q('68-s1-31', 'Section 1', 31, '___는 건강에 좋습니다.', 'Tomatoes are good for health.', ['포도', '토마토', '수박', '복숭아'], 1),
+          q('68-s1-32', 'Section 1', 32, '저녁으로 ___를 먹었습니다.', 'I ate pizza for dinner.', ['햄버거', '피자', '국수', '밥'], 1),
+          q('68-s1-33', 'Section 1', 33, '포도를 한 ___ 샀습니다.', 'I bought a bunch of grapes.', ['봉지', '송이', '상자', '그릇'], 1),
+          q('68-s1-34', 'Section 1', 34, '___를 타고 부산에 갔습니다.', 'I went to Busan by train.', ['자전거', '기차', '택시', '버스'], 1),
+          q('68-s1-35', 'Section 1', 35, '언니가 새 ___를 입었습니다.', 'My older sister wore a new skirt.', ['셔츠', '치마', '바지', '코트'], 1),
+          q('68-s1-36', 'Section 1', 36, '넘어져서 ___가 났습니다.', 'I fell down and bled.', ['땀', '피', '눈물', '물'], 1),
+          q('68-s1-37', 'Section 1', 37, '오늘은 ___가 많이 옵니다.', 'It is raining heavily today.', ['바람', '비', '눈', '안개'], 1),
+          q('68-s1-38', 'Section 1', 38, '한국어로 ___을 말해 보세요.', 'Please say the days of the week in Korean.', ['시간', '요일', '숫자', '이름'], 1),
+          q('68-s1-39', 'Section 1', 39, '___에 시험이 있습니다.', 'There is an exam on Tuesday.', ['월요일', '화요일', '목요일', '토요일'], 1),
+          q('68-s1-40', 'Section 1', 40, '월요일부터 ___이 시작됩니다.', 'Classes start from Monday.', ['여행', '운동', '수업', '회의'], 2),
+        ],
+      },
+
+      // ===================================================================
+      // SET 69 (#practice-69): VOCAB PRACTICE PART 15 – KOREAN
+      // Set 3 (71–105) = 35 questions
+      // ===================================================================
+      {
+        id: 'practice-69',
+        setNumber: 69,
+        title: 'VOCAB PRACTICE PART 15 – KOREAN',
+        scope: 'Set 3 (71–105)',
+        questions: [
+          q('69-s3-71', 'Set 3', 71, '호텔을 미리 ___.', 'I reserved the hotel in advance.', ['확인했습니다', '예약했습니다', '발표했습니다'], 1),
+          q('69-s3-72', 'Set 3', 72, '돈이 ___ 친구에게 빌렸습니다.', 'I borrowed money because I had none.', ['어렵어서', '없어서', '많아서'], 1),
+          q('69-s3-73', 'Set 3', 73, '연필을 친구에게 ___.', 'I borrowed a pencil from my friend.', ['찾았습니다', '사용했습니다', '빌렸습니다'], 2),
+          q('69-s3-74', 'Set 3', 74, '오늘 ___가 좋습니다.', 'The weather is nice today.', ['날씨', '문화', '면접'], 0),
+          q('69-s3-75', 'Set 3', 75, '시간을 ___.', 'I checked the time.', ['예약했습니다', '확인했습니다', '흔들었습니다'], 1),
+          q('69-s3-76', 'Set 3', 76, '저는 ___에서 과일을 샀습니다.', 'I bought fruit at the market.', ['농장', '목장', '시장'], 2),
+          q('69-s3-77', 'Set 3', 77, '저는 ___을 좋아합니다.', 'I like fruit.', ['문화', '과일', '발표'], 1),
+          q('69-s3-78', 'Set 3', 78, '___ 새 신발을 샀습니다.', 'I bought new shoes yesterday.', ['어제', '오늘', '먼저'], 0),
+          q('69-s3-79', 'Set 3', 79, '___에 김밥을 먹었습니다.', 'I ate kimbap for lunch.', ['저녁', '점심', '밤'], 1),
+          q('69-s3-80', 'Set 3', 80, '저는 ___을 좋아합니다.', 'I like kimbap.', ['사과', '과일', '김밥'], 2),
+          q('69-s3-81', 'Set 3', 81, '___에서 물고기를 봤습니다.', 'I saw fish in the river.', ['강', '공원', '목장'], 0),
+          q('69-s3-82', 'Set 3', 82, '닭이 ___을 걸어다닙니다.', 'The chicken walks around the yard.', ['길', '마당', '운동장'], 1),
+          q('69-s3-83', 'Set 3', 83, '강아지가 마당을 ___.', 'The puppy walks around the yard.', ['달립니다', '걸어다닙니다', '시작합니다'], 1),
+          q('69-s3-84', 'Set 3', 84, '저는 회사에 ___.', 'I work at a company.', ['보입니다', '사용합니다', '다닙니다'], 2),
+          q('69-s3-85', 'Set 3', 85, '가족과 ___ 여행을 갔습니다.', 'I went on a trip together with my family.', ['먼저', '함께', '많이'], 1),
+          q('69-s3-86', 'Set 3', 86, '친구와 ___을 갔습니다.', 'I went on a trip with my friend.', ['발표', '경기', '여행'], 2),
+          q('69-s3-87', 'Set 3', 87, '___ 오세요!', 'Come quickly!', ['빨리', '조금', '먼저'], 0),
+          q('69-s3-88', 'Set 3', 88, '___ 들어오세요.', 'Please come inside.', ['밖으로', '안으로', '위로'], 1),
+          q('69-s3-89', 'Set 3', 89, '오늘 학교에 ___.', 'I was late to school today.', ['어렵었습니다', '늦었습니다', '강했습니다'], 1),
+          q('69-s3-90', 'Set 3', 90, '___를 접었습니다.', 'I folded the paper.', ['편지', '종이', '글'], 1),
+          q('69-s3-91', 'Set 3', 91, '___을 먹었습니다.', 'I took my medicine.', ['물', '약', '김치'], 1),
+          q('69-s3-92', 'Set 3', 92, '의사가 약을 ___.', 'The doctor prescribed medicine.', ['사용했습니다', '보냈습니다', '처방했습니다'], 2),
+          q('69-s3-93', 'Set 3', 93, '정말 ___ 이야기였습니다.', 'It was a very interesting story.', ['재미있는', '복잡한', '위험한'], 0),
+          q('69-s3-94', 'Set 3', 94, '친구와 ___ 이야기했습니다.', 'I talked with my friend for a long time.', ['많이', '오래', '먼저'], 1),
+          q('69-s3-95', 'Set 3', 95, '저는 ___을 잘 그립니다.', 'I draw pictures well.', ['건물', '종이', '그림'], 2),
+          q('69-s3-96', 'Set 3', 96, '화가가 그림을 ___.', 'The painter draws a picture.', ['풉니다', '찾습니다', '그립니다'], 2),
+          q('69-s3-97', 'Set 3', 97, '사과 ___ 주세요.', 'Please give me two apples.', ['다섯', '두 개', '한 송이'], 1),
+          q('69-s3-98', 'Set 3', 98, '음악을 너무 ___ 들었습니다.', 'I listened to the music too loudly.', ['많이', '잘', '크게'], 2),
+          q('69-s3-99', 'Set 3', 99, '지금 ___이 몇 시예요?', 'What time is it now?', ['날씨', '발표', '시간'], 2),
+          q('69-s3-100', 'Set 3', 100, '한국은 아름다운 ___입니다.', 'Korea is a beautiful country.', ['나라', '건물', '문화'], 0),
+          q('69-s3-101', 'Set 3', 101, '___에서 돼지를 키웁니다.', 'They raise pigs on the farm.', ['목장', '농장', '공원'], 1),
+          q('69-s3-102', 'Set 3', 102, '내일 제가 ___.', 'I will present tomorrow.', ['확인합니다', '발표합니다', '닦습니다'], 1),
+          q('69-s3-103', 'Set 3', 103, '이번 시험은 아주 ___.', 'This exam is very difficult.', ['쉽습니다', '어렵습니다', '밝습니다'], 1),
+          q('69-s3-104', 'Set 3', 104, '이 ___을 읽으세요.', 'Please read this sentence.', ['글', '문장', '답'], 1),
+          q('69-s3-105', 'Set 3', 105, '이 문제는 아주 ___.', 'This problem is very easy.', ['어렵습니다', '쉽습니다', '복잡합니다'], 1),
+        ],
+      },
+
+      // ===================================================================
+      // SET 70 (#practice-70): VOCAB PRACTICE PART 14 – KOREAN
+      // Set 2 (36–70) = 35 questions
+      // ===================================================================
+      {
+        id: 'practice-70',
+        setNumber: 70,
+        title: 'VOCAB PRACTICE PART 14 – KOREAN',
+        scope: 'Set 2 (36–70)',
+        questions: [
+          q('70-s2-36', 'Set 2', 36, '종이를 ___ 주세요.', 'Please cut the paper.', ['사용하다', '자르다', '확인하다'], 1),
+          q('70-s2-37', 'Set 2', 37, '컴퓨터를 잘 ___.', 'I use the computer well.', ['흔들다', '빌리다', '사용하다'], 2),
+          q('70-s2-38', 'Set 2', 38, '제 가방이 아주 ___.', 'My bag is very pretty.', ['예쁩니다', '어렵습니다', '강합니다'], 0),
+          q('70-s2-39', 'Set 2', 39, '바지가 너무 ___.', 'The pants are too big.', ['밝습니다', '큽니다', '쉽습니다'], 1),
+          q('70-s2-40', 'Set 2', 40, '___가 음식을 만들었습니다.', 'My mom made the food.', ['언니', '엄마', '가족'], 1),
+          q('70-s2-41', 'Set 2', 41, '제 형은 ___.', 'My older brother is a university student.', ['대학생', '외국인', '가수'], 0),
+          q('70-s2-42', 'Set 2', 42, '친구가 저를 ___.', 'My friend helped me.', ['찾았습니다', '확인했습니다', '도와주었습니다'], 2),
+          q('70-s2-43', 'Set 2', 43, '저는 물을 ___.', 'I drink water.', ['탑니다', '마십니다', '걷습니다'], 1),
+          q('70-s2-44', 'Set 2', 44, '___에 눈이 많이 옵니다.', 'It snows a lot in winter.', ['밤', '주말', '겨울'], 2),
+          q('70-s2-45', 'Set 2', 45, '저는 버스를 ___.', 'I ride the bus.', ['탑니다', '보입니다', '남습니다'], 0),
+          q('70-s2-46', 'Set 2', 46, '토끼가 ___을 먹습니다.', 'The rabbit eats grass.', ['길', '풀', '약'], 1),
+          q('70-s2-47', 'Set 2', 47, '___에 영화를 봤습니다.', 'I watched a movie in the evening.', ['아침', '겨울', '저녁'], 2),
+          q('70-s2-48', 'Set 2', 48, '포도 ___ 샀습니다.', 'I bought a bunch of grapes.', ['두 개', '한 송이', '다섯'], 1),
+          q('70-s2-49', 'Set 2', 49, '제 ___는 선생님입니다.', 'My older sister is a teacher.', ['언니', '엄마', '대학생'], 0),
+          q('70-s2-50', 'Set 2', 50, '___ 신발을 샀습니다.', 'I bought new shoes.', ['예쁜', '새', '강한'], 1),
+          q('70-s2-51', 'Set 2', 51, '길에서 ___.', 'I fell down on the road.', ['걸어다녔습니다', '찾았습니다', '넘어졌습니다'], 2),
+          q('70-s2-52', 'Set 2', 52, '상처에서 피가 ___.', 'Blood came out from the wound.', ['남았습니다', '났습니다', '떴습니다'], 1),
+          q('70-s2-53', 'Set 2', 53, '한국어로 말해 ___.', 'Please try speaking in Korean.', ['싶어요', '보세요', '하세요'], 1),
+          q('70-s2-54', 'Set 2', 54, '월요일___ 수업이 있습니다.', 'Classes start from Monday.', ['에', '부터', '로'], 1),
+          q('70-s2-55', 'Set 2', 55, '___이 곧 시작됩니다.', 'The class will begin soon.', ['시험', '수업', '활동'], 1),
+          q('70-s2-56', 'Set 2', 56, '회의가 9시에 ___.', 'The meeting begins at 9.', ['시작됩니다', '늦습니다', '확인됩니다'], 0),
+          q('70-s2-57', 'Set 2', 57, '내일 ___이 있습니다.', 'There is an exam tomorrow.', ['발표', '시험', '문화'], 1),
+          q('70-s2-58', 'Set 2', 58, '학교 ___에 가입했습니다.', 'I joined a school club.', ['경기', '동아리', '나라'], 1),
+          q('70-s2-59', 'Set 2', 59, '오늘 ___이 많습니다.', 'There are many activities today.', ['활동', '길', '건물'], 0),
+          q('70-s2-60', 'Set 2', 60, '친구를 만나___ 했습니다.', 'I decided to meet a friend.', ['려고', '부터', '기로'], 2),
+          q('70-s2-61', 'Set 2', 61, '내일 영화를 볼 ___.', 'I will watch a movie tomorrow.', ['싶어요', '거예요', '합니다'], 1),
+          q('70-s2-62', 'Set 2', 62, '주말에는 집에서 ___.', 'I rest at home on weekends.', ['걷습니다', '갑니다', '쉽니다'], 2),
+          q('70-s2-63', 'Set 2', 63, '야구 ___를 봤습니다.', 'I watched a baseball game.', ['경기', '활동', '문화'], 0),
+          q('70-s2-64', 'Set 2', 64, '건강을 ___ 운동합니다.', 'I exercise for my health.', ['같이', '위해', '먼저'], 1),
+          q('70-s2-65', 'Set 2', 65, '여우는 ___ 동물입니다.', 'The fox is a clever animal.', ['위험한', '영리한', '밝은'], 1),
+          q('70-s2-66', 'Set 2', 66, '토끼는 귀여운 ___.', 'The rabbit is a cute animal.', ['사람', '가족', '동물'], 2),
+          q('70-s2-67', 'Set 2', 67, '제 ___은 의사가 되는 것입니다.', 'My dream is to become a doctor.', ['꿈', '문화', '답'], 0),
+          q('70-s2-68', 'Set 2', 68, '저는 선생님이 ___ 싶습니다.', 'I want to become a teacher.', ['가다', '되다', '가지다'], 1),
+          q('70-s2-69', 'Set 2', 69, '친구에게 ___를 보냈습니다.', 'I sent a letter to my friend.', ['약', '시장', '편지'], 2),
+          q('70-s2-70', 'Set 2', 70, '생일 카드를 ___ 싶습니다.', 'I want to send a birthday card.', ['확인하다', '보내다', '빌리다'], 1),
+        ],
+      },
+    ];
+
+    // Total question sanity assertion across all sets
+    const TOTAL_QUESTIONS_EXPECTED = 550;
+
+    // =====================================================================
+    // APPLICATION STATE & PERSISTENCE
+    // =====================================================================
+    let appState = {
+      activeSetId: PRACTICE_SETS[0].id,
+      studyMode: false,
+      // Map of questionId -> { selectedOriginalIdx: number, shuffledOrder: number[], isCorrect: boolean }
+      answers: {},
+      // Map of setId -> { questionId: shuffledOrder[] }
+      shuffles: {},
+    };
+
+    let toastTimeout = null;
+
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const textEl = document.getElementById('toastMessage');
+      if (!banner || !textEl) return;
+      textEl.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2800);
+    }
+
+    /**
+     * Fisher-Yates shuffle returning a new array of indices [0..n-1].
+     */
+    function createShuffledIndices(length) {
+      const arr = Array.from({ length }, (_, idx) => idx);
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    /**
+     * Ensures every question in every set has a persisted shuffled option order.
+     */
+    function ensureAllShuffles() {
+      PRACTICE_SETS.forEach((set) => {
+        if (!appState.shuffles[set.id]) {
+          appState.shuffles[set.id] = {};
+        }
+        set.questions.forEach((question) => {
+          const order = appState.shuffles[set.id][question.id];
+          if (
+            !Array.isArray(order) ||
+            order.length !== question.options.length ||
+            !order.every((v) => typeof v === 'number' && v >= 0 && v < question.options.length)
+          ) {
+            appState.shuffles[set.id][question.id] = createShuffledIndices(question.options.length);
+          }
+        });
+      });
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.warn('Could not save state to localStorage:', err);
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            appState.activeSetId = parsed.activeSetId || PRACTICE_SETS[0].id;
+            appState.studyMode = Boolean(parsed.studyMode);
+            appState.answers = parsed.answers && typeof parsed.answers === 'object' ? parsed.answers : {};
+            appState.shuffles = parsed.shuffles && typeof parsed.shuffles === 'object' ? parsed.shuffles : {};
+          }
+        }
+      } catch (err) {
+        console.warn('Could not load state from localStorage:', err);
+      }
+      ensureAllShuffles();
+    }
+
+    // =====================================================================
+    // KOREAN GRAMMAR & BLANK FILL HELPER
+    // =====================================================================
+    function hasFinalConsonant(koreanStr) {
+      if (!koreanStr || typeof koreanStr !== 'string') return false;
+      const trimmed = koreanStr.trim();
+      const lastChar = trimmed[trimmed.length - 1];
+      const code = lastChar.charCodeAt(0);
+      if (code >= 0xac00 && code <= 0xd7a3) {
+        return (code - 0xac00) % 28 !== 0;
+      }
+      return false;
+    }
+
+    function adjustOptionForBlank(koTemplate, optionText) {
+      // If blank is followed by a particle that changes based on 받침 (e.g. ___은/는, ___이/가, ___을/를)
+      if (koTemplate.includes('___은') && optionText.endsWith('은')) {
+        const base = optionText.slice(0, -1);
+        return hasFinalConsonant(base) ? base + '은' : base + '는';
+      }
+      if (koTemplate.includes('___이') && optionText.endsWith('이')) {
+        const base = optionText.slice(0, -1);
+        return hasFinalConsonant(base) ? base + '이' : base + '가';
+      }
+      if (koTemplate.includes('___을') && optionText.endsWith('을')) {
+        const base = optionText.slice(0, -1);
+        return hasFinalConsonant(base) ? base + '을' : base + '를';
+      }
+      return optionText;
+    }
+
+    /**
+     * Renders the Korean sentence with `___` replaced by either a blank slot (＿＿＿＿)
+     * or the selected/previewed option text.
+     */
+    function renderSentenceWithBlank(question, activeFillText, statusClass = '') {
+      const ko = question.ko;
+      const blankToken = '___';
+      if (!ko.includes(blankToken)) {
+        return `<span class="kr-text">${escapeHtml(ko)}</span>`;
+      }
+
+      const parts = ko.split(blankToken);
+      let replacementHtml;
+
+      if (activeFillText) {
+        const adjusted = adjustOptionForBlank(ko, activeFillText);
+        replacementHtml = `<span class="blank-filled kr-text ${statusClass}">${escapeHtml(adjusted)}</span>`;
+      } else {
+        replacementHtml = `<span class="inline-block min-w-[3.5rem] rounded-md border-b-2 border-indigo-400 bg-indigo-50/70 px-2 py-0.5 text-center font-bold tracking-widest text-indigo-700 kr-text">＿＿＿＿</span>`;
+      }
+
+      return `<span class="kr-text">${escapeHtml(parts[0])}${replacementHtml}${escapeHtml(parts.slice(1).join(blankToken))}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =====================================================================
+    // STATS COMPUTATION
+    // =====================================================================
+    function getSetStats(set) {
+      let answered = 0;
+      let correct = 0;
+      set.questions.forEach((qItem) => {
+        const rec = appState.answers[qItem.id];
+        if (rec) {
+          answered += 1;
+          if (rec.isCorrect) correct += 1;
+        }
+      });
+      const total = set.questions.length;
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      return { answered, correct, total, pct, accuracy };
+    }
+
+    function getOverallStats() {
+      let total = 0;
+      let answered = 0;
+      let correct = 0;
+      let completedSets = 0;
+
+      PRACTICE_SETS.forEach((set) => {
+        const s = getSetStats(set);
+        total += s.total;
+        answered += s.answered;
+        correct += s.correct;
+        if (s.total > 0 && s.answered === s.total) {
+          completedSets += 1;
+        }
+      });
+
+      const completionPct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      const accuracyPct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      return { total, answered, correct, completedSets, completionPct, accuracyPct };
+    }
+
+    // =====================================================================
+    // FRONT PAGE RENDERING (#frontPage)
+    // =====================================================================
+    function renderFrontPage() {
+      const overall = getOverallStats();
+
+      document.getElementById('overallTotalCount').textContent = String(overall.total);
+      document.getElementById('overallAnsweredCount').textContent = String(overall.answered);
+      document.getElementById('overallCompletionPct').textContent = `(${overall.completionPct}%)`;
+      document.getElementById('overallProgressBar').style.width = `${overall.completionPct}%`;
+      document.getElementById('overallCorrectCount').textContent = String(overall.correct);
+      document.getElementById('overallAccuracyPct').textContent = `${overall.accuracyPct}%`;
+      document.getElementById('overallAccuracySub').textContent =
+        overall.answered > 0
+          ? `${overall.correct} correct out of ${overall.answered} answered`
+          : 'Answer questions to calculate';
+
+      document.getElementById('completedSetsBadge').textContent =
+        `${overall.completedSets} / ${PRACTICE_SETS.length} Sets Completed`;
+
+      // Populate #setDropdown
+      const dropdown = document.getElementById('setDropdown');
+      dropdown.innerHTML = '';
+      PRACTICE_SETS.forEach((set) => {
+        const s = getSetStats(set);
+        const opt = document.createElement('option');
+        opt.value = set.id;
+        opt.textContent = `Set ${set.setNumber} · ${set.title} (${s.answered}/${s.total})`;
+        if (set.id === appState.activeSetId) {
+          opt.selected = true;
+        }
+        dropdown.appendChild(opt);
+      });
+
+      // Populate #setGrid
+      const grid = document.getElementById('setGrid');
+      grid.innerHTML = '';
+
+      PRACTICE_SETS.forEach((set) => {
+        const s = getSetStats(set);
+        const isCompleted = s.answered === s.total;
+        const isStarted = s.answered > 0 && !isCompleted;
+
+        const card = document.createElement('article');
+        card.id = `card-${set.id}`;
+        card.tabIndex = 0;
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `Open Set ${set.setNumber}: ${set.title}`);
+        card.className =
+          'group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-500/30 cursor-pointer';
+
+        const statusBadge = isCompleted
+          ? `<span class="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">Completed</span>`
+          : isStarted
+          ? `<span class="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">In Progress</span>`
+          : `<span class="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">Not Started</span>`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">
+                Set ${set.setNumber}
+              </span>
+              ${statusBadge}
+            </div>
+            <h3 class="mt-2 text-base font-bold text-slate-900 group-hover:text-indigo-700 transition-colors">
+              ${escapeHtml(set.title)}
+            </h3>
+            <p class="mt-1 text-xs font-medium text-slate-500">
+              ${escapeHtml(set.scope)} · ${s.total} Qs
+            </p>
+          </div>
+
+          <div class="mt-5 pt-3 border-t border-slate-100">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span class="text-slate-600">${s.answered} / ${s.total} answered</span>
+              <span class="text-slate-700">${s.answered > 0 ? `${s.accuracy}% acc` : `${s.pct}%`}</span>
+            </div>
+            <div class="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+              <div class="h-full rounded-full ${isCompleted ? 'bg-emerald-500' : 'bg-indigo-600'} transition-all duration-300" style="width: ${s.pct}%"></div>
+            </div>
+          </div>
+        `;
+
+        const openHandler = () => openExerciseSet(set.id);
+        card.addEventListener('click', openHandler);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openHandler();
+          }
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    // =====================================================================
+    // EXERCISE VIEW RENDERING (#exercisePage)
+    // =====================================================================
+    function getActiveSet() {
+      return PRACTICE_SETS.find((s) => s.id === appState.activeSetId) || PRACTICE_SETS[0];
+    }
+
+    function updateSetSwitcherPills() {
+      const pillsContainer = document.getElementById('setSwitcherPills');
+      pillsContainer.innerHTML = '';
+
+      PRACTICE_SETS.forEach((set) => {
+        const s = getSetStats(set);
+        const isCurrent = set.id === appState.activeSetId;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isCurrent
+          ? 'shrink-0 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white shadow-2xs transition'
+          : 'shrink-0 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50/60';
+
+        btn.textContent = `Set ${set.setNumber} (${s.answered}/${s.total})`;
+        btn.addEventListener('click', () => openExerciseSet(set.id));
+        pillsContainer.appendChild(btn);
+      });
+    }
+
+    function updateExerciseHeaderStats(set) {
+      const s = getSetStats(set);
+      document.getElementById('stickySetLabel').textContent = `Set ${set.setNumber}`;
+      document.getElementById('stickySourceLabel').textContent = set.title;
+
+      document.getElementById('setAnsweredStat').textContent = `${s.answered} / ${s.total}`;
+      document.getElementById('setScoreStat').textContent = String(s.correct);
+      document.getElementById('setAccuracyStat').textContent = `${s.accuracy}%`;
+      document.getElementById('setProgressPctLabel').textContent = `${s.pct}% Complete`;
+      document.getElementById('setProgressBar').style.width = `${s.pct}%`;
+
+      // Update Study Mode button appearance
+      const toggleBtn = document.getElementById('studyModeToggle');
+      const stateText = document.getElementById('studyModeStateText');
+      const studyBanner = document.getElementById('studyModeBanner');
+      toggleBtn.setAttribute('aria-pressed', String(appState.studyMode));
+      if (appState.studyMode) {
+        toggleBtn.className =
+          'inline-flex items-center gap-1.5 rounded-xl border border-indigo-600 bg-indigo-600 px-3 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-indigo-700 sm:text-sm';
+        stateText.textContent = 'ON';
+        studyBanner.classList.remove('hidden');
+      } else {
+        toggleBtn.className =
+          'inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50/80 px-3 py-2 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100 sm:text-sm';
+        stateText.textContent = 'OFF';
+        studyBanner.classList.add('hidden');
+      }
+
+      // Next / Prev Set buttons
+      const idx = PRACTICE_SETS.findIndex((item) => item.id === set.id);
+      const hasNext = idx < PRACTICE_SETS.length - 1;
+      const hasPrev = idx > 0;
+
+      const nextSetBtn = document.getElementById('nextSetBtn');
+      const nextSetBtnText = document.getElementById('nextSetBtnText');
+      const bottomNextSetBtn = document.getElementById('bottomNextSetBtn');
+      const bottomPrevSetBtn = document.getElementById('bottomPrevSetBtn');
+
+      bottomPrevSetBtn.disabled = !hasPrev;
+      if (hasNext) {
+        const nextSet = PRACTICE_SETS[idx + 1];
+        nextSetBtnText.textContent = `Set ${nextSet.setNumber} →`;
+        bottomNextSetBtn.textContent = `Next: Set ${nextSet.setNumber} →`;
+        bottomNextSetBtn.disabled = false;
+      } else {
+        nextSetBtnText.textContent = 'All Sets ✓';
+        bottomNextSetBtn.textContent = 'Back to Front Page ✓';
+        bottomNextSetBtn.disabled = false;
+      }
+    }
+
+    function renderExercisePage() {
+      const set = getActiveSet();
+      ensureAllShuffles();
+      updateSetSwitcherPills();
+      updateExerciseHeaderStats(set);
+
+      document.getElementById('exerciseSetBadge').textContent = `SET ${set.setNumber} · #${set.id}`;
+      document.getElementById('exerciseQuestionTotalBadge').textContent = `${set.questions.length} Questions`;
+      document.getElementById('exerciseSetTitle').textContent = set.title;
+      document.getElementById('exerciseSetScope').textContent = set.scope;
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+
+      const setShuffles = appState.shuffles[set.id] || {};
+
+      set.questions.forEach((question, index) => {
+        const order = setShuffles[question.id] || createShuffledIndices(question.options.length);
+        const savedAnswer = appState.answers[question.id] || null;
+        const isAnswered = Boolean(savedAnswer);
+        const correctOptionText = question.options[question.answerIndex];
+
+        let blankFillText = null;
+        let blankStatusClass = '';
+
+        if (isAnswered) {
+          blankFillText = question.options[savedAnswer.selectedOriginalIdx];
+          blankStatusClass = savedAnswer.isCorrect
+            ? 'bg-emerald-100 text-emerald-900 ring-1 ring-emerald-300'
+            : 'bg-rose-100 text-rose-900 ring-1 ring-rose-300';
+        } else if (appState.studyMode) {
+          blankFillText = correctOptionText;
+          blankStatusClass = 'bg-indigo-100 text-indigo-900 ring-1 ring-indigo-300';
+        }
+
+        const qCard = document.createElement('section');
+        qCard.id = `q-${question.id}`;
+        qCard.className =
+          'rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs transition sm:p-6';
+
+        // Question top meta row
+        const metaRow = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex h-7 min-w-7 items-center justify-center rounded-lg bg-slate-900 px-2 text-xs font-bold text-white">
+                ${index + 1}
+              </span>
+              <span class="text-xs font-semibold text-slate-500">
+                ${escapeHtml(question.part)} · #${question.num}
+              </span>
+            </div>
+            <div id="status-badge-${question.id}">
+              ${
+                isAnswered
+                  ? savedAnswer.isCorrect
+                    ? `<span class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800">✓ Correct</span>`
+                    : `<span class="inline-flex items-center gap-1 rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-bold text-rose-800">✕ Incorrect</span>`
+                  : `<span class="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-500">Unanswered</span>`
+              }
+            </div>
+          </div>
+        `;
+
+        // Sentence & English gloss
+        const sentenceBlock = `
+          <div class="mb-4">
+            <div id="sentence-${question.id}" class="text-lg font-bold leading-relaxed text-slate-900 sm:text-xl">
+              ${renderSentenceWithBlank(question, blankFillText, blankStatusClass)}
+            </div>
+            <p class="mt-1.5 text-xs font-medium text-slate-500 sm:text-sm">
+              ${escapeHtml(question.en)}
+            </p>
+          </div>
+        `;
+
+        // Options grid (shuffled per question)
+        const letters = ['a', 'b', 'c', 'd', 'e', 'f'];
+        const optionsHtml = order
+          .map((origIdx, displayIdx) => {
+            const optText = question.options[origIdx];
+            const displayLetter = letters[displayIdx] || String(displayIdx + 1);
+            const isThisSelected = isAnswered && savedAnswer.selectedOriginalIdx === origIdx;
+            const isThisCorrect = origIdx === question.answerIndex;
+
+            let cardClasses =
+              'option-card flex w-full items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left text-sm font-semibold sm:text-base ';
+
+            if (isAnswered) {
+              if (isThisCorrect) {
+                cardClasses += 'border-emerald-500 bg-emerald-50 text-emerald-950 ring-1 ring-emerald-500/40';
+              } else if (isThisSelected && !savedAnswer.isCorrect) {
+                cardClasses += 'border-rose-500 bg-rose-50 text-rose-950 ring-1 ring-rose-500/40';
+              } else {
+                cardClasses += 'border-slate-200 bg-slate-50/70 text-slate-400 opacity-75';
+              }
+            } else if (appState.studyMode && isThisCorrect) {
+              cardClasses += 'border-indigo-400 bg-indigo-50/80 text-indigo-950 ring-1 ring-indigo-300';
+            } else {
+              cardClasses +=
+                'border-slate-200 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50/40 cursor-pointer';
+            }
+
+            let indicatorHtml = '';
+            if (isAnswered) {
+              if (isThisCorrect) {
+                indicatorHtml = `<span class="shrink-0 text-xs font-extrabold text-emerald-700">✓ Answer</span>`;
+              } else if (isThisSelected) {
+                indicatorHtml = `<span class="shrink-0 text-xs font-extrabold text-rose-700">✕ Your Pick</span>`;
+              }
+            } else if (appState.studyMode && isThisCorrect) {
+              indicatorHtml = `<span class="shrink-0 rounded bg-indigo-100 px-1.5 py-0.5 text-[11px] font-bold text-indigo-700">Study Key</span>`;
+            }
+
+            return `
+              <button
+                type="button"
+                data-qid="${question.id}"
+                data-orig-idx="${origIdx}"
+                data-opt-text="${escapeHtml(optText)}"
+                class="${cardClasses}"
+              >
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-slate-300 bg-slate-50 text-xs font-bold uppercase text-slate-600">
+                    ${displayLetter}
+                  </span>
+                  <span class="kr-text truncate">${escapeHtml(optText)}</span>
+                </span>
+                ${indicatorHtml}
+              </button>
+            `;
+          })
+          .join('');
+
+        // Study Mode / Feedback Preview Footer
+        let feedbackHtml = '';
+        if (isAnswered) {
+          feedbackHtml = `
+            <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border ${
+              savedAnswer.isCorrect
+                ? 'border-emerald-200 bg-emerald-50/70 text-emerald-900'
+                : 'border-rose-200 bg-rose-50/70 text-rose-900'
+            } px-3.5 py-2.5 text-xs sm:text-sm">
+              <div>
+                <span class="font-bold">Correct Answer:</span>
+                <span class="kr-text font-extrabold underline decoration-2 underline-offset-2">${escapeHtml(correctOptionText)}</span>
+              </div>
+              <button
+                type="button"
+                data-clear-qid="${question.id}"
+                class="text-xs font-semibold underline opacity-80 hover:opacity-100"
+              >
+                Change answer
+              </button>
+            </div>
+          `;
+        } else if (appState.studyMode) {
+          feedbackHtml = `
+            <div class="mt-3.5 rounded-xl border border-indigo-200 bg-indigo-50/70 px-3.5 py-2.5 text-xs text-indigo-900 sm:text-sm">
+              <span class="font-bold">Study Preview:</span>
+              <span class="kr-text font-extrabold">${escapeHtml(correctOptionText)}</span>
+              <span class="text-indigo-700"> — Click any option to test yourself.</span>
+            </div>
+          `;
+        }
+
+        qCard.innerHTML = `
+          ${metaRow}
+          ${sentenceBlock}
+          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            ${optionsHtml}
+          </div>
+          <div id="feedback-${question.id}">
+            ${feedbackHtml}
+          </div>
+        `;
+
+        // Attach hover preview listeners in Study Mode
+        qCard.querySelectorAll('button[data-qid]').forEach((optBtn) => {
+          const origIdx = Number(optBtn.getAttribute('data-orig-idx'));
+          const optText = optBtn.getAttribute('data-opt-text');
+
+          optBtn.addEventListener('mouseenter', () => {
+            if (!appState.answers[question.id] && appState.studyMode) {
+              const sentenceEl = document.getElementById(`sentence-${question.id}`);
+              if (sentenceEl) {
+                sentenceEl.innerHTML = renderSentenceWithBlank(
+                  question,
+                  optText,
+                  'bg-indigo-100 text-indigo-900 ring-1 ring-indigo-300'
+                );
+              }
+            }
+          });
+
+          optBtn.addEventListener('mouseleave', () => {
+            if (!appState.answers[question.id] && appState.studyMode) {
+              const sentenceEl = document.getElementById(`sentence-${question.id}`);
+              if (sentenceEl) {
+                sentenceEl.innerHTML = renderSentenceWithBlank(
+                  question,
+                  correctOptionText,
+                  'bg-indigo-100 text-indigo-900 ring-1 ring-indigo-300'
+                );
+              }
+            }
+          });
+
+          optBtn.addEventListener('click', () => {
+            handleSelectOption(set, question, origIdx);
+          });
+        });
+
+        // Attach "Change answer" handler if present
+        const clearBtn = qCard.querySelector(`button[data-clear-qid="${question.id}"]`);
+        if (clearBtn) {
+          clearBtn.addEventListener('click', () => {
+            delete appState.answers[question.id];
+            saveState();
+            renderExercisePage();
+          });
+        }
+
+        container.appendChild(qCard);
+      });
+    }
+
+    function handleSelectOption(set, question, selectedOriginalIdx) {
+      const isCorrect = selectedOriginalIdx === question.answerIndex;
+      const order = (appState.shuffles[set.id] && appState.shuffles[set.id][question.id]) || [];
+
+      appState.answers[question.id] = {
+        selectedOriginalIdx,
+        shuffledOrder: order,
+        isCorrect,
+      };
+
+      saveState();
+      renderExercisePage();
+    }
+
+    // =====================================================================
+    // NAVIGATION & RESET ACTIONS
+    // =====================================================================
+    function showFrontPage() {
+      document.getElementById('exercisePage').classList.add('hidden');
+      document.getElementById('frontPage').classList.remove('hidden');
+      renderFrontPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openExerciseSet(setId) {
+      const exists = PRACTICE_SETS.some((s) => s.id === setId);
+      appState.activeSetId = exists ? setId : PRACTICE_SETS[0].id;
+      saveState();
+
+      document.getElementById('frontPage').classList.add('hidden');
+      document.getElementById('exercisePage').classList.remove('hidden');
+      renderExercisePage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToNextSet() {
+      const idx = PRACTICE_SETS.findIndex((s) => s.id === appState.activeSetId);
+      if (idx >= 0 && idx < PRACTICE_SETS.length - 1) {
+        openExerciseSet(PRACTICE_SETS[idx + 1].id);
+      } else {
+        showFrontPage();
+      }
+    }
+
+    function goToPrevSet() {
+      const idx = PRACTICE_SETS.findIndex((s) => s.id === appState.activeSetId);
+      if (idx > 0) {
+        openExerciseSet(PRACTICE_SETS[idx - 1].id);
+      }
+    }
+
+    function resetAndReshuffleCurrentSet() {
+      const set = getActiveSet();
+      appState.shuffles[set.id] = {};
+      set.questions.forEach((question) => {
+        delete appState.answers[question.id];
+        appState.shuffles[set.id][question.id] = createShuffledIndices(question.options.length);
+      });
+      saveState();
+      renderExercisePage();
+      showToast(`Set ${set.setNumber} reset & options reshuffled.`);
+    }
+
+    function resetAllQuestions() {
+      appState.answers = {};
+      appState.shuffles = {};
+      ensureAllShuffles();
+      saveState();
+      renderFrontPage();
+      showToast('All 550 questions reset and reshuffled.');
+    }
+
+    // =====================================================================
+    // INITIALIZATION
+    // =====================================================================
+    function bindEvents() {
+      document.getElementById('setDropdown').addEventListener('change', (e) => {
+        const chosenId = e.target.value;
+        if (chosenId) {
+          openExerciseSet(chosenId);
+        }
+      });
+
+      document.getElementById('resetAllBtn').addEventListener('click', resetAllQuestions);
+      document.getElementById('backToFrontBtn').addEventListener('click', showFrontPage);
+      document.getElementById('bottomFrontPageBtn').addEventListener('click', showFrontPage);
+
+      document.getElementById('studyModeToggle').addEventListener('click', () => {
+        appState.studyMode = !appState.studyMode;
+        saveState();
+        renderExercisePage();
+        showToast(appState.studyMode ? 'Study Mode enabled' : 'Study Mode disabled');
+      });
+
+      document.getElementById('resetSetBtn').addEventListener('click', resetAndReshuffleCurrentSet);
+      document.getElementById('nextSetBtn').addEventListener('click', goToNextSet);
+      document.getElementById('bottomNextSetBtn').addEventListener('click', goToNextSet);
+      document.getElementById('bottomPrevSetBtn').addEventListener('click', goToPrevSet);
+
+      // Hash navigation support (#practice-61 .. #practice-70)
+      window.addEventListener('hashchange', () => {
+        const hash = window.location.hash.replace(/^#/, '');
+        if (PRACTICE_SETS.some((s) => s.id === hash)) {
+          openExerciseSet(hash);
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const totalCount = PRACTICE_SETS.reduce((acc, s) => acc + s.questions.length, 0);
+        if (totalCount !== TOTAL_QUESTIONS_EXPECTED) {
+          console.warn(`Expected ${TOTAL_QUESTIONS_EXPECTED} questions, got ${totalCount}`);
+        }
+
+        loadState();
+        bindEvents();
+        renderFrontPage();
+
+        // Check initial hash if pointing to a specific set
+        const initialHash = window.location.hash.replace(/^#/, '');
+        if (PRACTICE_SETS.some((s) => s.id === initialHash)) {
+          openExerciseSet(initialHash);
+        }
+      } catch (err) {
+        console.error('Failed to initialize Korean Vocabulary Practice app:', err);
+        showToast('Error initializing practice app. Please refresh.');
+      }
+    });
+  </script>
+</body>
+</html>
